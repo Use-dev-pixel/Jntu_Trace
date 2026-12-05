@@ -4,14 +4,15 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
-  <title>JTrace · Java Executor · JSpiders JNTU</title>
+  <title>JTrace · Time-Travel Java Executor &amp; Exam Suite · JSpiders JNTU</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link
     href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700;14..32,800;14..32,900&family=JetBrains+Mono:wght@400;500;600;700&display=swap"
     rel="stylesheet">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
   <style>
+    /* ===== GLOBAL RESET ===== */
     * {
       margin: 0;
       padding: 0;
@@ -19,22 +20,22 @@
     }
 
     :root {
-      --bg: #0B0F17;
-      --surface: #111B2A;
-      --surface-raised: #1A2332;
-      --border: #1F2A3C;
-      --border-bright: #2F405E;
-      --text: #E8EDF5;
-      --text-dim: #9AA6B8;
-      --text-muted: #5C6E8A;
+      --bg: #060911;
+      --surface: #0D1422;
+      --surface-raised: #141E32;
+      --border: rgba(110, 150, 220, 0.15);
+      --border-bright: rgba(110, 150, 220, 0.38);
+      --text: #EEF3FB;
+      --text-dim: #98A7C0;
+      --text-muted: #5B6D8A;
       --accent: #4F9CFF;
       --accent2: #A274FF;
       --orange: #F58220;
-      --orange-soft: rgba(245, 130, 32, 0.12);
-      --green: #5CFF9D;
-      --rose: #FF5C7A;
-      --cyan: #5CE5FF;
-      --amber: #FFD15C;
+      --orange-soft: rgba(245, 130, 32, 0.14);
+      --green: #4ADE80;
+      --rose: #FB7185;
+      --cyan: #38BDF8;
+      --amber: #FBBF24;
     }
 
     html {
@@ -43,657 +44,620 @@
 
     body {
       background: var(--bg);
-      font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
       color: var(--text);
-      line-height: 1.5;
+      line-height: 1.55;
       overflow-x: hidden;
       min-height: 100vh;
-      display: flex;
-      flex-direction: column;
     }
 
-    /* ===== AMBIENT BACKGROUND ===== */
+    /* ===== AMBIENT TELEMETRY BACKGROUND ===== */
     .bg-glow {
       position: fixed;
       inset: 0;
       z-index: -3;
       background:
-        radial-gradient(circle at 20% 30%, rgba(42, 110, 255, 0.18), transparent 50%),
-        radial-gradient(circle at 80% 70%, rgba(155, 81, 224, 0.14), transparent 55%),
-        radial-gradient(circle at 40% 80%, rgba(0, 200, 200, 0.10), transparent 60%),
-        radial-gradient(circle at 70% 20%, rgba(245, 130, 32, 0.08), transparent 50%);
-      animation: drift 24s infinite alternate ease-in-out;
+        radial-gradient(circle at 15% 20%, rgba(79, 156, 255, 0.18), transparent 46%),
+        radial-gradient(circle at 85% 60%, rgba(162, 116, 255, 0.15), transparent 50%),
+        radial-gradient(circle at 48% 92%, rgba(56, 189, 248, 0.11), transparent 55%),
+        radial-gradient(circle at 78% 12%, rgba(245, 130, 32, 0.1), transparent 44%);
+      animation: ambientShift 20s infinite alternate ease-in-out;
     }
 
-    @keyframes drift {
-      0% {
-        transform: scale(1) translate(0, 0);
-        opacity: 0.9;
-      }
-
-      100% {
-        transform: scale(1.15) translate(3%, -3%);
-        opacity: 1;
-      }
-    }
-
-    .bg-particles {
-      position: fixed;
-      inset: 0;
-      z-index: -2;
-      pointer-events: none;
-      overflow: hidden;
-    }
-
-    .particle {
-      position: absolute;
-      width: 3px;
-      height: 3px;
-      border-radius: 50%;
-      background: rgba(106, 169, 255, 0.5);
-      animation: floatParticle linear infinite;
-    }
-
-    @keyframes floatParticle {
-      0% {
-        transform: translateY(100vh) translateX(0) scale(0);
-        opacity: 0;
-      }
-
-      10% {
-        opacity: 1;
-      }
-
-      90% {
-        opacity: 1;
-      }
-
-      100% {
-        transform: translateY(-10vh) translateX(60px) scale(1);
-        opacity: 0;
-      }
+    @keyframes ambientShift {
+      0% { transform: scale(1) translate(0, 0); }
+      100% { transform: scale(1.12) translate(2%, -2%); }
     }
 
     .bg-grid {
       position: fixed;
       inset: 0;
-      z-index: -1;
+      z-index: -2;
       background-image:
-        linear-gradient(rgba(106, 169, 255, 0.03) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(106, 169, 255, 0.03) 1px, transparent 1px);
-      background-size: 60px 60px;
-      mask-image: radial-gradient(ellipse at center, black 30%, transparent 75%);
-      -webkit-mask-image: radial-gradient(ellipse at center, black 30%, transparent 75%);
-      animation: gridPulse 8s ease-in-out infinite alternate;
+        linear-gradient(rgba(79, 156, 255, 0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(79, 156, 255, 0.04) 1px, transparent 1px);
+      background-size: 46px 46px;
+      mask-image: radial-gradient(ellipse at 50% 30%, black 35%, transparent 82%);
+      -webkit-mask-image: radial-gradient(ellipse at 50% 30%, black 35%, transparent 82%);
     }
 
-    @keyframes gridPulse {
-      0% {
-        opacity: 0.4;
-      }
+    .bg-particles {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+    }
 
-      100% {
-        opacity: 1;
-      }
+    .particle {
+      position: absolute;
+      border-radius: 50%;
+      animation: floatUp linear infinite;
+    }
+
+    @keyframes floatUp {
+      0% { transform: translateY(105vh) scale(0); opacity: 0; }
+      15% { opacity: 0.85; }
+      85% { opacity: 0.85; }
+      100% { transform: translateY(-10vh) translateX(45px) scale(1); opacity: 0; }
+    }
+
+    /* Scroll Progress Bar */
+    .scroll-progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 3px;
+      width: 0%;
+      background: linear-gradient(90deg, var(--accent), var(--accent2), var(--orange));
+      z-index: 200;
+      transition: width 0.1s linear;
     }
 
     .container {
-      max-width: 1320px;
+      max-width: 1300px;
       margin: 0 auto;
-      padding: 1.5rem 1.5rem;
-      width: 100%;
+      padding: 0 1.5rem;
       position: relative;
       z-index: 1;
     }
 
-    /* ===== NAVBAR ===== */
-    .navbar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 1rem;
-      padding: 0.75rem 0 1.5rem;
+    /* ===== CALL-STACK BREADCRUMB NAVBAR ===== */
+    .navbar-wrap {
       position: sticky;
       top: 0;
       z-index: 100;
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      background: rgba(11, 15, 23, 0.7);
-      margin: 0 -1.5rem;
-      padding-left: 1.5rem;
-      padding-right: 1.5rem;
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      background: rgba(6, 9, 17, 0.72);
       border-bottom: 1px solid transparent;
-      transition: border-color 0.3s ease, background 0.3s ease;
+      transition: all 0.3s ease;
     }
 
-    .navbar.scrolled {
+    .navbar-wrap.scrolled {
+      background: rgba(6, 9, 17, 0.94);
       border-bottom-color: var(--border);
-      background: rgba(11, 15, 23, 0.92);
+      box-shadow: 0 14px 34px -15px rgba(0, 0, 0, 0.85);
+    }
+
+    .navbar {
+      max-width: 1300px;
+      margin: 0 auto;
+      padding: 0.85rem 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
     }
 
     .logo {
       display: flex;
       align-items: center;
-      gap: 0.75rem;
+      gap: 0.7rem;
       font-weight: 800;
-      font-size: 1.6rem;
-      letter-spacing: -0.02em;
-      color: white;
+      font-size: 1.45rem;
+      letter-spacing: -0.025em;
       cursor: pointer;
-      transition: transform 0.3s ease;
     }
 
-    .logo:hover {
-      transform: scale(1.03);
-    }
-
-    .logo i {
-      background: linear-gradient(135deg, #4F9CFF, #A274FF);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      font-size: 2rem;
-      animation: logoPulse 3s ease-in-out infinite;
-    }
-
-    @keyframes logoPulse {
-
-      0%,
-      100% {
-        filter: drop-shadow(0 0 4px rgba(106, 169, 255, 0.4));
-      }
-
-      50% {
-        filter: drop-shadow(0 0 12px rgba(162, 116, 255, 0.7));
-      }
-    }
-
-    .logo span {
-      background: linear-gradient(135deg, #ffffff, #c0d4ff);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-    }
-
-    .logo .JSpiders-badge {
-      font-size: 0.6rem;
-      font-weight: 700;
-      letter-spacing: 0.5px;
-      background: linear-gradient(135deg, #F58220, #FF9E4A);
-      padding: 0.15rem 0.5rem;
-      border-radius: 20px;
-      color: #0B0F17;
-      -webkit-text-fill-color: #0B0F17;
-      margin-left: 0.25rem;
-      vertical-align: middle;
-      box-shadow: 0 0 12px rgba(245, 130, 32, 0.4);
-      animation: badgeGlow 2.5s ease-in-out infinite;
-    }
-
-    @keyframes badgeGlow {
-
-      0%,
-      100% {
-        box-shadow: 0 0 8px rgba(245, 130, 32, 0.3);
-      }
-
-      50% {
-        box-shadow: 0 0 20px rgba(245, 130, 32, 0.7);
-      }
-    }
-
-    .nav-links {
+    .logo-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #3B82F6, #9333EA);
       display: flex;
       align-items: center;
-      gap: 2rem;
-      flex-wrap: wrap;
+      justify-content: center;
+      color: white;
+      font-size: 1.05rem;
+      box-shadow: 0 0 22px rgba(79, 156, 255, 0.5);
+      animation: iconFloat 4s ease-in-out infinite;
     }
 
-    .nav-links a {
+    @keyframes iconFloat {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-3px); }
+    }
+
+    .creator-pill {
+      font-size: 0.65rem;
+      font-weight: 700;
+      letter-spacing: 0.4px;
+      background: linear-gradient(135deg, #F58220, #FF9E4A);
+      color: #060911;
+      padding: 0.2rem 0.6rem;
+      border-radius: 99px;
+      text-transform: uppercase;
+    }
+
+    .stack-nav {
+      display: flex;
+      align-items: center;
+      gap: 0.2rem;
+      background: rgba(13, 20, 34, 0.88);
+      border: 1px solid var(--border);
+      padding: 0.3rem;
+      border-radius: 99px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.76rem;
+    }
+
+    .stack-nav a {
       color: var(--text-dim);
       text-decoration: none;
-      font-weight: 500;
-      font-size: 0.95rem;
-      transition: color 0.2s ease;
-      position: relative;
-    }
-
-    .nav-links a::after {
-      content: '';
-      position: absolute;
-      bottom: -4px;
-      left: 0;
-      width: 0;
-      height: 2px;
-      background: linear-gradient(90deg, var(--accent), var(--accent2));
-      transition: width 0.25s ease;
-      border-radius: 2px;
-    }
-
-    .nav-links a:hover {
-      color: white;
-    }
-
-    .nav-links a:hover::after {
-      width: 100%;
-    }
-
-    .btn-outline {
-      background: transparent;
-      border: 1px solid var(--border-bright);
-      color: var(--text);
-      padding: 0.55rem 1.25rem;
-      border-radius: 60px;
-      font-weight: 600;
-      font-size: 0.9rem;
-      cursor: pointer;
-      transition: all 0.25s ease;
-      position: relative;
-      overflow: hidden;
-    }
-
-    .btn-outline:hover {
-      border-color: var(--accent);
-      background: rgba(79, 156, 255, 0.1);
-      transform: translateY(-2px);
-      box-shadow: 0 8px 20px -8px var(--accent);
-    }
-
-    /* ===== HERO ===== */
-    .hero {
+      padding: 0.38rem 0.78rem;
+      border-radius: 99px;
+      transition: all 0.25s cubic-bezier(0.2, 0.9, 0.3, 1);
       display: flex;
-      flex-wrap: wrap;
       align-items: center;
-      justify-content: space-between;
-      gap: 3rem;
-      padding: 2rem 0 3rem;
+      gap: 0.35rem;
     }
 
-    .hero-content {
-      flex: 1 1 400px;
-      animation: fadeUp 0.9s cubic-bezier(0.2, 0.9, 0.3, 1);
+    .stack-nav a:hover,
+    .stack-nav a.active-frame {
+      background: rgba(79, 156, 255, 0.18);
+      color: #fff;
+      box-shadow: inset 0 0 0 1px rgba(79, 156, 255, 0.42);
+    }
+
+    .stack-nav .sep {
+      color: var(--text-muted);
+      font-size: 0.7rem;
+      user-select: none;
+    }
+
+    .nav-cta {
+      background: linear-gradient(135deg, #3B82F6, #8B5CF6);
+      color: white;
+      text-decoration: none;
+      padding: 0.55rem 1.25rem;
+      border-radius: 99px;
+      font-weight: 600;
+      font-size: 0.88rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      box-shadow: 0 6px 20px -6px rgba(59, 130, 246, 0.65);
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .nav-cta:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 26px -6px rgba(59, 130, 246, 0.85);
+    }
+
+    /* ===== HERO & INTERACTIVE TIME-TRAVEL DEBUGGER ===== */
+    .hero {
+      display: grid;
+      grid-template-columns: 1.02fr 1.18fr;
+      gap: 3rem;
+      align-items: center;
+      padding: 3.5rem 0 4rem;
+      perspective: 1400px;
     }
 
     .hero-badge {
       display: inline-flex;
       align-items: center;
-      background: rgba(79, 156, 255, 0.15);
-      border: 1px solid rgba(79, 156, 255, 0.3);
-      padding: 0.35rem 1rem;
-      border-radius: 40px;
-      font-size: 0.8rem;
+      gap: 0.55rem;
+      background: rgba(79, 156, 255, 0.1);
+      border: 1px solid rgba(79, 156, 255, 0.28);
+      padding: 0.4rem 1rem;
+      border-radius: 99px;
+      font-size: 0.82rem;
       font-weight: 600;
-      letter-spacing: 0.3px;
-      color: #AACBFF;
-      margin-bottom: 1.5rem;
-      gap: 0.5rem;
-      animation: badgeFloat 4s ease-in-out infinite;
+      color: #B4D4FF;
+      margin-bottom: 1.4rem;
+      animation: fadeSlideDown 0.7s ease-out;
     }
 
-    @keyframes badgeFloat {
-
-      0%,
-      100% {
-        transform: translateY(0);
-      }
-
-      50% {
-        transform: translateY(-4px);
-      }
+    @keyframes fadeSlideDown {
+      from { opacity: 0; transform: translateY(-12px); }
+      to { opacity: 1; transform: translateY(0); }
     }
 
-    .hero-badge i {
-      animation: zap 1.5s ease-in-out infinite;
+    .pulse-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--green);
+      box-shadow: 0 0 10px var(--green);
+      animation: livePulse 1.8s infinite;
     }
 
-    @keyframes zap {
-
-      0%,
-      100% {
-        transform: scale(1);
-        opacity: 1;
-      }
-
-      50% {
-        transform: scale(1.3);
-        opacity: 0.7;
-      }
-    }
-
-    .hero-badge .sponsor {
-      color: var(--orange);
-      font-weight: 700;
-      margin-left: 0.3rem;
+    @keyframes livePulse {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.4); opacity: 0.5; }
     }
 
     .hero h1 {
-      font-size: clamp(2.5rem, 6vw, 4.2rem);
+      font-size: clamp(2.6rem, 5.2vw, 4.35rem);
       font-weight: 900;
-      line-height: 1.05;
+      line-height: 1.04;
       letter-spacing: -0.035em;
-      margin-bottom: 1.2rem;
+      margin-bottom: 1.25rem;
     }
 
     .gradient-text {
-      background: linear-gradient(135deg, #6AA9FF 0%, #B68CFF 50%, #6AA9FF 100%);
+      background: linear-gradient(135deg, #60A5FA 0%, #C084FC 45%, #38BDF8 90%);
       background-size: 200% auto;
+      background-clip: text;
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
-      animation: shimmerText 4s linear infinite;
+      animation: gradientFlow 5s linear infinite;
     }
 
-    @keyframes shimmerText {
-      0% {
-        background-position: 0% center;
-      }
-
-      100% {
-        background-position: 200% center;
-      }
+    @keyframes gradientFlow {
+      0% { background-position: 0% center; }
+      100% { background-position: 200% center; }
     }
 
-    .hero p {
-      font-size: 1.1rem;
+    .hero-sub {
+      font-size: 1.08rem;
       color: var(--text-dim);
-      max-width: 550px;
+      max-width: 530px;
       margin-bottom: 2rem;
     }
 
-    .hero-cta {
+    .hero-actions {
       display: flex;
       flex-wrap: wrap;
       gap: 1rem;
-      margin-bottom: 2.5rem;
+      align-items: center;
     }
 
     .btn-primary {
-      background: linear-gradient(135deg, #3B7BFF, #9B5CFF);
-      background-size: 200% auto;
+      background: linear-gradient(135deg, #3B82F6, #8B5CF6);
       border: none;
       color: white;
       font-weight: 600;
-      padding: 0.9rem 2rem;
-      border-radius: 60px;
-      font-size: 1rem;
+      padding: 0.9rem 1.85rem;
+      border-radius: 99px;
+      font-size: 0.98rem;
       cursor: pointer;
-      transition: all 0.3s ease;
       display: inline-flex;
       align-items: center;
       gap: 0.6rem;
-      box-shadow: 0 8px 24px -6px rgba(59, 123, 255, 0.4);
+      box-shadow: 0 10px 28px -8px rgba(59, 130, 246, 0.65);
+      transition: all 0.25s cubic-bezier(0.2, 0.9, 0.3, 1);
+      text-decoration: none;
       position: relative;
       overflow: hidden;
     }
 
-    .btn-primary::before {
+    .btn-primary::after {
       content: '';
       position: absolute;
-      inset: 0;
-      background: linear-gradient(135deg, #5B9BFF, #B67CFF);
-      opacity: 0;
-      transition: opacity 0.3s ease;
+      top: 0;
+      left: -100%;
+      width: 60%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.28), transparent);
+      transform: skewX(-20deg);
+      animation: btnShine 4s infinite;
     }
 
-    .btn-primary:hover::before {
-      opacity: 1;
-    }
-
-    .btn-primary>* {
-      position: relative;
-      z-index: 1;
+    @keyframes btnShine {
+      0%, 75% { left: -100%; }
+      100% { left: 160%; }
     }
 
     .btn-primary:hover {
       transform: translateY(-3px) scale(1.02);
-      box-shadow: 0 16px 36px -8px #3B7BFF;
+      box-shadow: 0 16px 34px -8px rgba(139, 92, 246, 0.75);
     }
 
-    /* ===== HERO VISUAL ===== */
-    .hero-visual {
-      flex: 1 1 450px;
-      position: relative;
-      perspective: 1200px;
-      display: flex;
-      justify-content: center;
+    .btn-secondary {
+      background: rgba(20, 30, 50, 0.72);
+      border: 1px solid var(--border-bright);
+      color: var(--text);
+      font-weight: 600;
+      padding: 0.9rem 1.6rem;
+      border-radius: 99px;
+      font-size: 0.95rem;
+      cursor: pointer;
+      display: inline-flex;
       align-items: center;
+      gap: 0.55rem;
+      transition: all 0.25s ease;
+      text-decoration: none;
     }
 
-    .floating-card {
-      background: linear-gradient(145deg, #151E2C, #0E141F);
-      border-radius: 32px;
-      padding: 1.5rem;
-      width: 100%;
-      max-width: 480px;
-      border: 1px solid rgba(79, 156, 255, 0.2);
-      box-shadow:
-        0 30px 50px -20px rgba(0, 0, 0, 0.7),
-        0 0 0 1px rgba(255, 255, 255, 0.03) inset,
-        0 0 60px -20px rgba(79, 156, 255, 0.3);
-      transition: transform 0.3s ease;
-      animation: floatCard 6s infinite alternate ease-in-out;
-      position: relative;
+    .btn-secondary:hover {
+      border-color: var(--accent);
+      background: rgba(79, 156, 255, 0.12);
+      transform: translateY(-2px);
     }
 
-    .floating-card::before {
-      content: '';
-      position: absolute;
-      inset: -1px;
-      border-radius: 32px;
-      padding: 1px;
-      background: linear-gradient(135deg, rgba(79, 156, 255, 0.5), transparent 40%, transparent 60%, rgba(245, 130, 32, 0.4));
-      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
-      -webkit-mask-composite: xor;
-      mask-composite: exclude;
-      pointer-events: none;
-      animation: borderShimmer 4s linear infinite;
-    }
-
-    @keyframes borderShimmer {
-      0% {
-        background-position: 0% 50%;
-      }
-
-      100% {
-        background-position: 200% 50%;
-      }
-    }
-
-    @keyframes floatCard {
-      0% {
-        transform: translateY(0) rotateX(1deg) rotateY(-1deg);
-      }
-
-      100% {
-        transform: translateY(-14px) rotateX(2deg) rotateY(2deg);
-      }
-    }
-
-    .card-header {
+    .hero-kbd-hint {
+      margin-top: 1.15rem;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.73rem;
+      color: var(--text-muted);
       display: flex;
       align-items: center;
       gap: 0.5rem;
-      margin-bottom: 1.2rem;
     }
 
-    .dot {
-      width: 12px;
-      height: 12px;
-      border-radius: 50%;
-      transition: transform 0.2s ease;
-    }
-
-    .dot:hover {
-      transform: scale(1.3);
-    }
-
-    .dot.red {
-      background: #FF5C7A;
-      box-shadow: 0 0 8px rgba(255, 92, 122, 0.6);
-    }
-
-    .dot.yellow {
-      background: #FFD15C;
-      box-shadow: 0 0 8px rgba(255, 209, 92, 0.6);
-    }
-
-    .dot.green {
-      background: #5CFF9D;
-      box-shadow: 0 0 8px rgba(92, 255, 157, 0.6);
-    }
-
-    .card-header .title {
-      margin-left: auto;
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.8rem;
-      color: #8294B0;
-      letter-spacing: -0.2px;
-    }
-
-    .card-header .jntu-tag {
-      font-size: 0.6rem;
-      color: var(--orange);
-      font-weight: 700;
-      background: rgba(245, 130, 32, 0.12);
-      padding: 0.1rem 0.4rem;
-      border-radius: 4px;
-      margin-left: 0.5rem;
-      border: 1px solid rgba(245, 130, 32, 0.3);
-    }
-
-    .code-line {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.85rem;
-      display: flex;
-      gap: 1rem;
-      padding: 0.15rem 0;
-      opacity: 0;
-      animation: codeReveal 0.5s ease-out forwards;
-    }
-
-    .code-line:nth-child(2) {
-      animation-delay: 0.1s;
-    }
-
-    .code-line:nth-child(3) {
-      animation-delay: 0.2s;
-    }
-
-    .code-line:nth-child(4) {
-      animation-delay: 0.3s;
-    }
-
-    .code-line:nth-child(5) {
-      animation-delay: 0.4s;
-    }
-
-    .code-line:nth-child(6) {
-      animation-delay: 0.5s;
-    }
-
-    .code-line:nth-child(7) {
-      animation-delay: 0.6s;
-    }
-
-    .code-line:nth-child(8) {
-      animation-delay: 0.7s;
-    }
-
-    .code-line:nth-child(9) {
-      animation-delay: 0.8s;
-    }
-
-    @keyframes codeReveal {
-      from {
-        opacity: 0;
-        transform: translateX(-10px);
-      }
-
-      to {
-        opacity: 1;
-        transform: translateX(0);
-      }
-    }
-
-    .line-num {
-      color: #3D4A62;
-      width: 24px;
-      text-align: right;
-      user-select: none;
-    }
-
-    .line-code {
-      color: #B0C8FF;
-      white-space: pre-wrap;
-      word-break: break-word;
-    }
-
-    .line-code .keyword {
-      color: #FF9E7A;
-    }
-
-    .line-code .string {
-      color: #A5E6A5;
-    }
-
-    .line-code .comment {
-      color: #5C6E8A;
-    }
-
-    .trace-demo {
-      margin-top: 1.5rem;
-      border-top: 1px solid #1E293B;
-      padding-top: 1.2rem;
-      display: flex;
-      gap: 1rem;
-      flex-wrap: wrap;
-    }
-
-    .var-chip {
-      background: #1A2332;
-      border-radius: 40px;
-      padding: 0.4rem 1rem;
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.8rem;
-      display: flex;
-      align-items: center;
-      gap: 0.5rem;
-      border: 1px solid #2D3C56;
-      transition: all 0.3s ease;
-      animation: chipPulse 3s ease-in-out infinite;
-    }
-
-    .var-chip:nth-child(2) {
-      animation-delay: 1.5s;
-    }
-
-    @keyframes chipPulse {
-
-      0%,
-      100% {
-        border-color: #2D3C56;
-      }
-
-      50% {
-        border-color: #4F9CFF;
-        box-shadow: 0 0 12px rgba(79, 156, 255, 0.3);
-      }
-    }
-
-    .var-chip i {
-      color: var(--accent);
+    .kbd {
+      background: #131D30;
+      border: 1px solid var(--border-bright);
+      padding: 0.12rem 0.45rem;
+      border-radius: 6px;
+      color: var(--text-dim);
       font-size: 0.7rem;
     }
 
-    .var-chip .val {
-      color: #E0B0FF;
+    /* Interactive Live Debugger Widget with 3D Tilt */
+    .debugger-window {
+      background: linear-gradient(160deg, #111927 0%, #090E18 100%);
+      border: 1px solid rgba(79, 156, 255, 0.32);
+      border-radius: 24px;
+      overflow: hidden;
+      box-shadow:
+        0 32px 64px -20px rgba(0, 0, 0, 0.88),
+        0 0 55px -15px rgba(79, 156, 255, 0.28);
+      transform-style: preserve-3d;
+      transition: transform 0.18s ease-out, box-shadow 0.3s ease;
     }
 
-    /* ===== JSpiders BANNER ===== */
-    .JSpiders-banner {
-      background: linear-gradient(135deg, rgba(245, 130, 32, 0.12), rgba(255, 158, 74, 0.06));
-      border: 1px solid rgba(245, 130, 32, 0.25);
-      border-radius: 28px;
-      padding: 2.5rem 2rem;
-      margin: 3rem 0 2rem;
+    .dbg-toolbar {
+      background: rgba(20, 30, 50, 0.88);
+      padding: 0.8rem 1.2rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--border);
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+
+    .window-dots {
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+    }
+
+    .w-dot {
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+    }
+    .w-dot.r { background: #FB7185; }
+    .w-dot.y { background: #FBBF24; }
+    .w-dot.g { background: #4ADE80; }
+
+    .dbg-file {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.78rem;
+      color: var(--text-dim);
+      margin-left: 0.5rem;
+    }
+
+    .dbg-controls {
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .dbg-btn {
+      background: #1B273D;
+      border: 1px solid rgba(110, 150, 220, 0.25);
+      color: var(--text);
+      padding: 0.35rem 0.7rem;
+      border-radius: 8px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.75rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      transition: all 0.2s ease;
+    }
+
+    .dbg-btn:hover:not(:disabled) {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #060911;
+      font-weight: 700;
+    }
+
+    .dbg-btn:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+
+    .dbg-btn.playing {
+      background: rgba(245, 130, 32, 0.2);
+      border-color: var(--orange);
+      color: var(--orange);
+    }
+
+    .dbg-body {
+      display: grid;
+      grid-template-columns: 1.22fr 0.98fr;
+    }
+
+    .dbg-code {
+      padding: 1rem 0;
+      border-right: 1px solid var(--border);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.8rem;
+    }
+
+    .c-line {
+      display: flex;
+      align-items: center;
+      padding: 0.28rem 1rem;
+      gap: 0.75rem;
+      border-left: 3px solid transparent;
+      transition: background 0.25s ease, border-color 0.25s ease;
+    }
+
+    .c-line.active-line {
+      background: rgba(79, 156, 255, 0.18);
+      border-left-color: var(--accent);
+    }
+
+    .c-num {
+      color: var(--text-muted);
+      width: 18px;
+      text-align: right;
+      user-select: none;
+      font-size: 0.72rem;
+    }
+
+    .c-line.active-line .c-num {
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    .c-text {
+      color: #CBD5E1;
+      white-space: pre;
+    }
+
+    .kw { color: #F472B6; }
+    .fn { color: #60A5FA; }
+    .num { color: #FBBF24; }
+    .str { color: #4ADE80; }
+
+    .dbg-inspector {
+      padding: 1rem;
+      background: rgba(6, 9, 17, 0.58);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 0.8rem;
+    }
+
+    .insp-label {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.68rem;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      color: var(--text-muted);
+      margin-bottom: 0.4rem;
+      display: flex;
+      justify-content: space-between;
+    }
+
+    .stack-frames {
+      display: flex;
+      flex-direction: column-reverse;
+      gap: 0.38rem;
+    }
+
+    .frame-pill {
+      background: #141E30;
+      border: 1px solid rgba(79, 156, 255, 0.25);
+      border-radius: 10px;
+      padding: 0.42rem 0.68rem;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.73rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      animation: popIn 0.3s cubic-bezier(0.2, 1.3, 0.4, 1);
+    }
+
+    .frame-pill.top-frame {
+      border-color: var(--accent);
+      background: rgba(79, 156, 255, 0.16);
+      box-shadow: 0 0 15px rgba(79, 156, 255, 0.22);
+    }
+
+    .frame-pill.returning {
+      border-color: var(--green);
+      background: rgba(74, 222, 128, 0.14);
+    }
+
+    @keyframes popIn {
+      from { opacity: 0; transform: translateY(8px) scale(0.95); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .frame-ret {
+      color: var(--green);
+      font-weight: 700;
+    }
+
+    .heap-watch {
+      display: flex;
+      gap: 0.4rem;
+      flex-wrap: wrap;
+    }
+
+    .var-badge {
+      background: rgba(162, 116, 255, 0.12);
+      border: 1px solid rgba(162, 116, 255, 0.3);
+      border-radius: 8px;
+      padding: 0.25rem 0.55rem;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.71rem;
+      color: #E9D5FF;
+    }
+
+    .dbg-status {
+      background: #0D1422;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 0.55rem 0.75rem;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.73rem;
+      color: var(--cyan);
+    }
+
+    .dbg-scrubber {
+      padding: 0.65rem 1.2rem;
+      background: rgba(13, 20, 34, 0.92);
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+    }
+
+    .dbg-scrubber input[type="range"] {
+      flex: 1;
+      accent-color: var(--accent);
+      cursor: pointer;
+    }
+
+    .step-counter {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.74rem;
+      color: var(--text-dim);
+      min-width: 78px;
+      text-align: right;
+    }
+
+    /* ===== JSPIDERS IMPACT BANNER ===== */
+    .jspiders-banner {
+      background: linear-gradient(135deg, rgba(245, 130, 32, 0.12), rgba(162, 116, 255, 0.08));
+      border: 1px solid rgba(245, 130, 32, 0.28);
+      border-radius: 26px;
+      padding: 2.2rem 2.4rem;
+      margin: 1.5rem 0 4.5rem;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -701,595 +665,731 @@
       gap: 2rem;
       position: relative;
       overflow: hidden;
-      animation: fadeUp 0.8s ease-out;
     }
 
-    .JSpiders-banner::before {
+    .jspiders-banner::after {
       content: '';
       position: absolute;
       top: -50%;
-      right: -20%;
-      width: 400px;
-      height: 400px;
-      background: radial-gradient(circle, rgba(245, 130, 32, 0.18), transparent 70%);
-      border-radius: 50%;
+      right: -10%;
+      width: 320px;
+      height: 320px;
+      background: radial-gradient(circle, rgba(245, 130, 32, 0.16), transparent 70%);
       pointer-events: none;
-      animation: orbFloat 8s ease-in-out infinite alternate;
     }
 
-    @keyframes orbFloat {
-      0% {
-        transform: translate(0, 0) scale(1);
-      }
-
-      100% {
-        transform: translate(-30px, 30px) scale(1.2);
-      }
-    }
-
-    .JSpiders-banner h2 {
-      font-size: 1.8rem;
+    .jspiders-banner h2 {
+      font-size: 1.65rem;
       font-weight: 800;
-      margin-bottom: 0.5rem;
+      margin-bottom: 0.4rem;
     }
 
-    .JSpiders-banner h2 .highlight {
+    .jspiders-banner h2 span {
       color: var(--orange);
-      position: relative;
     }
 
-    .JSpiders-banner h2 .highlight::after {
-      content: '';
-      position: absolute;
-      bottom: -2px;
-      left: 0;
-      width: 100%;
-      height: 2px;
-      background: linear-gradient(90deg, var(--orange), transparent);
-      animation: underlineGlow 2s ease-in-out infinite alternate;
-    }
-
-    @keyframes underlineGlow {
-      0% {
-        opacity: 0.4;
-      }
-
-      100% {
-        opacity: 1;
-      }
-    }
-
-    .JSpiders-banner p {
+    .jspiders-banner p {
       color: var(--text-dim);
-      max-width: 600px;
+      max-width: 560px;
       font-size: 0.95rem;
     }
 
-    .JSpiders-stats {
+    .stats-row {
       display: flex;
       gap: 2.5rem;
       flex-wrap: wrap;
     }
 
-    .JSpiders-stat {
-      text-align: center;
-    }
-
-    .JSpiders-stat .number {
+    .stat-box .num {
       font-size: 2rem;
       font-weight: 900;
       color: var(--orange);
-      line-height: 1;
-      animation: numberPulse 3s ease-in-out infinite;
+      line-height: 1.1;
+      font-family: 'JetBrains Mono', monospace;
     }
 
-    @keyframes numberPulse {
-
-      0%,
-      100% {
-        text-shadow: 0 0 10px rgba(245, 130, 32, 0.3);
-      }
-
-      50% {
-        text-shadow: 0 0 25px rgba(245, 130, 32, 0.7);
-      }
-    }
-
-    .JSpiders-stat .label {
-      font-size: 0.75rem;
+    .stat-box .lbl {
+      font-size: 0.74rem;
       color: var(--text-dim);
-      font-weight: 500;
-      letter-spacing: 0.3px;
       text-transform: uppercase;
-      margin-top: 0.3rem;
+      letter-spacing: 0.5px;
+      margin-top: 0.25rem;
     }
 
-    /* ===== SECTION TITLES ===== */
-    .section-title {
-      font-size: 2rem;
-      font-weight: 800;
-      letter-spacing: -0.02em;
-      margin-bottom: 0.75rem;
+    /* ===== SECTION HEADERS ===== */
+    .sec-head {
       text-align: center;
+      margin-bottom: 3rem;
     }
 
-    .section-subtitle {
-      text-align: center;
-      color: var(--text-dim);
-      margin-bottom: 2.5rem;
-      font-size: 1rem;
-      max-width: 650px;
-      margin-left: auto;
-      margin-right: auto;
-    }
-
-    /* ===== REVEAL ANIMATIONS ===== */
-    .reveal {
-      opacity: 0;
-      transform: translateY(40px);
-      transition: opacity 0.7s cubic-bezier(0.2, 0.9, 0.3, 1), transform 0.7s cubic-bezier(0.2, 0.9, 0.3, 1);
-    }
-
-    .reveal.visible {
-      opacity: 1;
-      transform: translateY(0);
-    }
-
-    .reveal-delay-1 {
-      transition-delay: 0.1s;
-    }
-
-    .reveal-delay-2 {
-      transition-delay: 0.2s;
-    }
-
-    .reveal-delay-3 {
-      transition-delay: 0.3s;
-    }
-
-    .reveal-delay-4 {
-      transition-delay: 0.4s;
-    }
-
-    .reveal-delay-5 {
-      transition-delay: 0.5s;
-    }
-
-    .reveal-delay-6 {
-      transition-delay: 0.6s;
-    }
-
-    /* ===== FEATURES ===== */
-    .features-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-      gap: 1.8rem;
-      margin: 3rem 0 4rem;
-    }
-
-    .feature-card {
-      background: rgba(18, 26, 38, 0.7);
-      backdrop-filter: blur(8px);
-      -webkit-backdrop-filter: blur(8px);
-      border: 1px solid var(--border);
-      border-radius: 28px;
-      padding: 2rem 1.8rem;
-      transition: all 0.4s cubic-bezier(0.2, 0.9, 0.3, 1);
-      position: relative;
-      overflow: hidden;
-    }
-
-    .feature-card::before {
-      content: '';
-      position: absolute;
-      top: 0;
-      left: 0;
-      right: 0;
-      height: 2px;
-      background: linear-gradient(90deg, var(--accent), var(--accent2), var(--orange));
-      transform: scaleX(0);
-      transition: transform 0.4s ease;
-    }
-
-    .feature-card:hover::before {
-      transform: scaleX(1);
-    }
-
-    .feature-card:hover {
-      border-color: rgba(79, 156, 255, 0.4);
-      transform: translateY(-8px);
-      background: rgba(24, 34, 50, 0.95);
-      box-shadow: 0 20px 40px -20px rgba(79, 156, 255, 0.4);
-    }
-
-    .feature-icon {
-      background: linear-gradient(135deg, #1E2E48, #141E2E);
-      width: 56px;
-      height: 56px;
-      border-radius: 18px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      margin-bottom: 1.5rem;
-      font-size: 1.8rem;
-      color: #6AA9FF;
-      border: 1px solid #2F405E;
-      transition: all 0.4s ease;
-      position: relative;
-    }
-
-    .feature-card:hover .feature-icon {
-      transform: rotate(-6deg) scale(1.1);
-      border-color: var(--accent);
-      box-shadow: 0 0 20px rgba(79, 156, 255, 0.3);
-    }
-
-    .feature-card h3 {
-      font-size: 1.3rem;
-      font-weight: 700;
-      margin-bottom: 0.75rem;
-    }
-
-    .feature-card p {
-      color: var(--text-dim);
-      font-size: 0.95rem;
-    }
-
-    .feature-card ul {
-      list-style: none;
-      margin-top: 1rem;
-      padding: 0;
-    }
-
-    .feature-card ul li {
-      color: #8294B0;
-      font-size: 0.85rem;
-      padding: 0.3rem 0;
-      display: flex;
-      align-items: center;
-      gap: 0.5rem;
-      transition: color 0.2s ease;
-    }
-
-    .feature-card:hover ul li {
-      color: #B0C8FF;
-    }
-
-    .feature-card ul li i {
+    .sec-kicker {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.78rem;
       color: var(--accent);
-      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 1.2px;
+      margin-bottom: 0.5rem;
+      display: block;
     }
 
-    /* ===== TRACE SECTION ===== */
-    .trace-section {
-      margin: 5rem 0;
+    .sec-title {
+      font-size: clamp(1.9rem, 3.5vw, 2.6rem);
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      margin-bottom: 0.7rem;
     }
 
-    .trace-grid {
+    .sec-sub {
+      color: var(--text-dim);
+      max-width: 620px;
+      margin: 0 auto;
+      font-size: 1rem;
+    }
+
+    /* ===== STUDENT LEARNING WORKFLOW PIPELINE ===== */
+    .workflow-section {
+      margin: 4.5rem 0 5.5rem;
+    }
+
+    .workflow-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-      gap: 1.8rem;
-      margin-top: 2rem;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1.25rem;
+      position: relative;
     }
 
-    .trace-card {
-      background: rgba(18, 26, 38, 0.7);
+    .wf-card {
+      background: rgba(13, 20, 34, 0.85);
       border: 1px solid var(--border);
-      border-radius: 28px;
-      padding: 2rem;
-      transition: all 0.4s cubic-bezier(0.2, 0.9, 0.3, 1);
+      border-radius: 22px;
+      padding: 1.65rem 1.4rem;
+      position: relative;
+      transition: transform 0.35s ease, border-color 0.35s ease, box-shadow 0.35s ease;
+    }
+
+    .wf-card:hover {
+      transform: translateY(-6px);
+      border-color: var(--accent);
+      box-shadow: 0 20px 40px -18px rgba(79, 156, 255, 0.35);
+    }
+
+    .wf-step-num {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: var(--accent);
+      background: rgba(79, 156, 255, 0.12);
+      border: 1px solid rgba(79, 156, 255, 0.28);
+      padding: 0.22rem 0.65rem;
+      border-radius: 99px;
+      display: inline-block;
+      margin-bottom: 1rem;
+    }
+
+    .wf-card h3 {
+      font-size: 1.12rem;
+      margin-bottom: 0.45rem;
+    }
+
+    .wf-card p {
+      font-size: 0.88rem;
+      color: var(--text-dim);
+    }
+
+    /* ===== BENTO GRID WITH CURSOR SPOTLIGHT ===== */
+    .bento-grid {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 1.4rem;
+      margin-bottom: 5rem;
+    }
+
+    .bento-card {
+      background: rgba(13, 20, 34, 0.82);
+      border: 1px solid var(--border);
+      border-radius: 26px;
+      padding: 1.8rem;
       position: relative;
       overflow: hidden;
+      transition: transform 0.35s cubic-bezier(0.2, 0.9, 0.3, 1), border-color 0.35s ease;
     }
 
-    .trace-card::after {
+    .bento-card::before {
       content: '';
       position: absolute;
-      bottom: 0;
-      left: 0;
-      right: 0;
-      height: 2px;
-      background: linear-gradient(90deg, var(--accent), var(--cyan));
-      transform: scaleX(0);
-      transition: transform 0.4s ease;
+      inset: 0;
+      background: radial-gradient(
+        450px circle at var(--mx, 50%) var(--my, 50%),
+        rgba(79, 156, 255, 0.16),
+        transparent 60%
+      );
+      opacity: 0;
+      transition: opacity 0.3s ease;
+      pointer-events: none;
     }
 
-    .trace-card:hover::after {
-      transform: scaleX(1);
+    .bento-card:hover::before {
+      opacity: 1;
     }
 
-    .trace-card:hover {
-      border-color: rgba(106, 169, 255, 0.5);
-      transform: translateY(-6px);
-      box-shadow: 0 20px 40px -24px rgba(106, 169, 255, 0.5);
+    .bento-card:hover {
+      transform: translateY(-5px);
+      border-color: rgba(79, 156, 255, 0.45);
     }
 
-    .trace-card .trace-icon {
-      width: 48px;
-      height: 48px;
+    .span-7 { grid-column: span 7; }
+    .span-5 { grid-column: span 5; }
+    .span-6 { grid-column: span 6; }
+    .span-4 { grid-column: span 4; }
+    .span-12 { grid-column: span 12; }
+
+    .bento-icon {
+      width: 46px;
+      height: 46px;
       border-radius: 14px;
-      background: linear-gradient(135deg, #1E2E48, #141E2E);
+      background: rgba(79, 156, 255, 0.12);
+      border: 1px solid rgba(79, 156, 255, 0.25);
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 1.4rem;
-      color: #6AA9FF;
-      margin-bottom: 1.2rem;
-      border: 1px solid #2F405E;
-      transition: all 0.4s ease;
+      color: var(--accent);
+      font-size: 1.25rem;
+      margin-bottom: 1.1rem;
     }
 
-    .trace-card:hover .trace-icon {
-      color: var(--cyan);
-      border-color: var(--cyan);
-      box-shadow: 0 0 20px rgba(92, 229, 255, 0.3);
-      transform: rotate(6deg);
-    }
-
-    .trace-card h3 {
-      font-size: 1.15rem;
+    .bento-card h3 {
+      font-size: 1.25rem;
       font-weight: 700;
-      margin-bottom: 0.6rem;
+      margin-bottom: 0.5rem;
     }
 
-    .trace-card p {
+    .bento-card p {
       color: var(--text-dim);
-      font-size: 0.9rem;
+      font-size: 0.92rem;
     }
 
-    .trace-visual-demo {
-      background: linear-gradient(145deg, #0D1420, #111B2A);
-      border-radius: 24px;
-      padding: 1.5rem;
-      border: 1px solid #24324A;
-      margin-top: 2rem;
+    /* Micro-widget: Compile Pipeline */
+    .pipeline-box {
+      margin-top: 1.3rem;
+      background: #070B13;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 0.9rem 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.76rem;
+    }
+
+    .pipe-node {
+      background: #131D30;
+      border: 1px solid rgba(79, 156, 255, 0.28);
+      padding: 0.35rem 0.65rem;
+      border-radius: 8px;
+      color: #CBD5E1;
+      white-space: nowrap;
+      transition: all 0.3s ease;
+    }
+
+    .pipe-beam {
+      flex: 1;
+      height: 2px;
+      background: #1E293B;
       position: relative;
       overflow: hidden;
     }
 
-    .trace-visual-demo::before {
+    .pipe-beam::after {
       content: '';
       position: absolute;
-      top: 0;
-      left: 0;
-      right: 0;
-      height: 1px;
-      background: linear-gradient(90deg, transparent, var(--accent), transparent);
-      animation: scanLine 3s ease-in-out infinite;
+      inset: 0;
+      width: 45%;
+      background: linear-gradient(90deg, transparent, var(--green), transparent);
+      animation: beamShoot 2s infinite linear;
     }
 
-    @keyframes scanLine {
-
-      0%,
-      100% {
-        transform: translateX(-100%);
-      }
-
-      50% {
-        transform: translateX(100%);
-      }
+    @keyframes beamShoot {
+      0% { transform: translateX(-100%); }
+      100% { transform: translateX(260%); }
     }
 
-    .trace-step-row {
+    /* Micro-widget: Interactive Live DSA Bars */
+    .dsa-header {
       display: flex;
+      justify-content: space-between;
       align-items: center;
-      gap: 1rem;
-      padding: 0.6rem 0.8rem;
-      border-radius: 10px;
-      margin-bottom: 0.5rem;
-      transition: all 0.3s ease;
-      cursor: default;
-    }
-
-    .trace-step-row:hover {
-      background: rgba(79, 156, 255, 0.08);
-    }
-
-    .trace-step-row.active {
-      background: rgba(79, 156, 255, 0.12);
-      border-left: 3px solid var(--accent);
-      animation: activePulse 2s ease-in-out infinite;
-    }
-
-    @keyframes activePulse {
-
-      0%,
-      100% {
-        background: rgba(79, 156, 255, 0.12);
-      }
-
-      50% {
-        background: rgba(79, 156, 255, 0.2);
-      }
-    }
-
-    .trace-step-row .step-badge {
-      background: #1D2A3F;
-      border-radius: 6px;
-      padding: 0.15rem 0.5rem;
-      font-size: 0.65rem;
-      font-weight: 700;
-      color: #6AA9FF;
-      font-family: 'JetBrains Mono', monospace;
-    }
-
-    .trace-step-row .step-desc {
-      flex: 1;
-      font-size: 0.85rem;
-      color: #C6D2E6;
-    }
-
-    .trace-step-row .step-vars {
-      display: flex;
       gap: 0.5rem;
-      flex-wrap: wrap;
+      margin-top: 1.1rem;
     }
 
-    .trace-step-row .step-vars span {
-      background: #1A2332;
-      border-radius: 30px;
-      padding: 0.15rem 0.6rem;
+    .mini-action-btn {
+      background: rgba(245, 130, 32, 0.14);
+      border: 1px solid rgba(245, 130, 32, 0.35);
+      color: var(--orange);
       font-family: 'JetBrains Mono', monospace;
-      font-size: 0.7rem;
-      color: #E0B0FF;
-      border: 1px solid #2D3C56;
-      transition: all 0.3s ease;
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: 0.28rem 0.65rem;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.2s ease;
     }
 
-    .trace-step-row.active .step-vars span {
-      border-color: var(--accent);
-      box-shadow: 0 0 10px rgba(79, 156, 255, 0.3);
+    .mini-action-btn:hover {
+      background: var(--orange);
+      color: #060911;
     }
 
-    /* ===== USE CASE ===== */
-    .use-case-section {
+    .dsa-bars {
+      margin-top: 0.65rem;
+      height: 76px;
+      background: #070B13;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 0.75rem 1rem;
       display: flex;
-      flex-wrap: wrap;
-      gap: 3rem;
+      align-items: flex-end;
+      gap: 0.45rem;
+    }
+
+    .dsa-bar {
+      flex: 1;
+      background: linear-gradient(180deg, var(--accent), var(--accent2));
+      border-radius: 6px 6px 2px 2px;
+      transition: height 0.45s cubic-bezier(0.2, 1.2, 0.4, 1), background 0.3s ease;
+    }
+
+    .dsa-bar.swapping {
+      background: linear-gradient(180deg, var(--orange), #FBBF24);
+    }
+
+    /* Micro-widget: Stdin Prompt */
+    .stdin-box {
+      margin-top: 1.2rem;
+      background: #070B13;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 0.85rem 1rem;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.78rem;
+    }
+
+    .stdin-row {
+      display: flex;
       align-items: center;
-      margin: 4rem 0;
-    }
-
-    .use-case-text {
-      flex: 1 1 350px;
-    }
-
-    .use-case-text h2 {
-      font-size: 2rem;
-      font-weight: 800;
-      margin-bottom: 1.2rem;
-    }
-
-    .use-case-text p {
+      gap: 0.5rem;
       color: var(--text-dim);
-      margin-bottom: 1.5rem;
     }
 
-    .step-list {
-      list-style: none;
+    .stdin-typed {
+      color: var(--green);
+      border-right: 2px solid var(--green);
+      padding-right: 3px;
+      animation: blinkCaret 0.8s infinite;
+    }
+
+    @keyframes blinkCaret {
+      50% { border-color: transparent; }
+    }
+
+    /* ===== INTERACTIVE 16-DSA EXPLORER SECTION ===== */
+    .dsa-showcase {
+      margin: 5rem 0;
+      background: rgba(13, 20, 34, 0.85);
+      border: 1px solid var(--border-bright);
+      border-radius: 28px;
+      padding: 2.4rem;
+    }
+
+    .dsa-mode-tabs {
+      display: flex;
+      gap: 0.6rem;
+      flex-wrap: wrap;
+      justify-content: center;
+      margin-bottom: 1.8rem;
+    }
+
+    .dsa-mode-btn {
+      background: #0A101D;
+      border: 1px solid var(--border);
+      color: var(--text-dim);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.78rem;
+      padding: 0.48rem 1rem;
+      border-radius: 99px;
+      cursor: pointer;
+      transition: all 0.25s ease;
+    }
+
+    .dsa-mode-btn.active,
+    .dsa-mode-btn:hover {
+      background: rgba(79, 156, 255, 0.18);
+      border-color: var(--accent);
+      color: #fff;
+    }
+
+    .dsa-stage {
+      background: #060911;
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 1.8rem;
+      min-height: 220px;
       display: flex;
       flex-direction: column;
+      align-items: center;
+      justify-content: center;
       gap: 1.2rem;
     }
 
-    .step-list li {
-      display: flex;
-      gap: 1rem;
-      align-items: flex-start;
-      transition: transform 0.3s ease;
-    }
-
-    .step-list li:hover {
-      transform: translateX(6px);
-    }
-
-    .step-number {
-      background: #1D2A3F;
-      border-radius: 12px;
-      min-width: 36px;
-      height: 36px;
+    .dsa-nodes-row {
       display: flex;
       align-items: center;
       justify-content: center;
+      gap: 0.8rem;
+      flex-wrap: wrap;
+    }
+
+    .dsa-node {
+      width: 52px;
+      height: 52px;
+      border-radius: 14px;
+      background: #131D30;
+      border: 2px solid rgba(79, 156, 255, 0.35);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'JetBrains Mono', monospace;
       font-weight: 700;
       font-size: 0.95rem;
-      color: #AACBFF;
-      border: 1px solid #2C3D58;
-      transition: all 0.3s ease;
+      color: #E2E8F0;
+      transition: all 0.35s cubic-bezier(0.2, 1.3, 0.4, 1);
     }
 
-    .step-list li:hover .step-number {
-      background: var(--accent);
-      color: white;
-      border-color: var(--accent);
-      box-shadow: 0 0 16px rgba(79, 156, 255, 0.5);
+    .dsa-node.active-node {
+      border-color: var(--orange);
+      background: rgba(245, 130, 32, 0.2);
+      color: var(--orange);
+      transform: scale(1.14) translateY(-4px);
+      box-shadow: 0 0 22px rgba(245, 130, 32, 0.45);
     }
 
-    .step-list li div {
-      color: #C6D2E6;
-      font-size: 0.95rem;
+    .dsa-node.visited-node {
+      border-color: var(--green);
+      background: rgba(74, 222, 128, 0.14);
+      color: var(--green);
     }
 
-    .use-case-visual {
-      flex: 1 1 400px;
-      background: linear-gradient(145deg, #0D1420, #111B2A);
-      border-radius: 32px;
-      padding: 1.5rem;
-      border: 1px solid #24324A;
-      box-shadow: 0 25px 35px -18px black;
-      position: relative;
-      overflow: hidden;
-    }
-
-    .console-mock {
-      background: #0A0F17;
-      border-radius: 18px;
-      padding: 1rem;
+    .dsa-arrow {
+      color: var(--text-muted);
       font-family: 'JetBrains Mono', monospace;
-      font-size: 0.85rem;
-      border: 1px solid #1F2C42;
     }
 
-    .console-mock .output-line {
-      color: #B0D0FF;
-      opacity: 0;
-      animation: outputReveal 0.5s ease-out forwards;
+    .dsa-caption {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.82rem;
+      color: var(--cyan);
+      text-align: center;
     }
 
-    .console-mock .output-line:nth-child(1) {
-      animation-delay: 0.2s;
+    .dsa-pill-cloud {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.45rem;
+      margin-top: 1.5rem;
     }
 
-    .console-mock .output-line:nth-child(2) {
-      animation-delay: 0.4s;
+    .dsa-pill-cloud span {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.72rem;
+      padding: 0.25rem 0.65rem;
+      border-radius: 8px;
+      background: rgba(20, 30, 50, 0.75);
+      border: 1px solid var(--border);
+      color: var(--text-dim);
     }
 
-    .console-mock .output-line:nth-child(3) {
-      animation-delay: 0.6s;
+    /* ===== PROCTORED EXAM ENGINE SECTION ===== */
+    .exam-section {
+      margin: 5rem 0;
     }
 
-    .console-mock .output-line:nth-child(4) {
-      animation-delay: 0.8s;
+    .exam-telemetry-bar {
+      margin-top: 1.25rem;
+      background: #070B13;
+      border: 1px solid rgba(245, 130, 32, 0.28);
+      border-radius: 14px;
+      padding: 0.85rem 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.75rem;
     }
 
-    .console-mock .output-line:nth-child(5) {
-      animation-delay: 1.0s;
+    .exam-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.3rem 0.65rem;
+      border-radius: 8px;
+      background: rgba(74, 222, 128, 0.1);
+      border: 1px solid rgba(74, 222, 128, 0.28);
+      color: var(--green);
     }
 
-    .console-mock .output-line:nth-child(6) {
-      animation-delay: 1.2s;
+    .exam-pill.amber {
+      background: rgba(245, 130, 32, 0.12);
+      border-color: rgba(245, 130, 32, 0.32);
+      color: var(--orange);
     }
 
-    .console-mock .output-line:nth-child(7) {
-      animation-delay: 1.4s;
+    .radar-ring {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--green);
+      position: relative;
     }
 
-    .console-mock .output-line:nth-child(8) {
-      animation-delay: 1.6s;
+    .radar-ring::after {
+      content: '';
+      position: absolute;
+      inset: -4px;
+      border-radius: 50%;
+      border: 1.5px solid var(--green);
+      animation: radarPing 1.8s infinite ease-out;
     }
 
-    .console-mock .output-line:nth-child(9) {
-      animation-delay: 1.8s;
+    @keyframes radarPing {
+      0% { transform: scale(0.8); opacity: 0.9; }
+      100% { transform: scale(2.2); opacity: 0; }
     }
 
-    @keyframes outputReveal {
-      from {
-        opacity: 0;
-        transform: translateX(-8px);
-      }
-
-      to {
-        opacity: 1;
-        transform: translateX(0);
-      }
+    .exam-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-top: 1.15rem;
     }
 
-    .console-mock .prompt {
-      color: #7D8CA8;
+    .exam-tag {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.74rem;
+      padding: 0.3rem 0.7rem;
+      border-radius: 8px;
+      background: #131D30;
+      border: 1px solid var(--border);
+      color: #CBD5E1;
     }
 
-    .console-mock .success {
-      color: #6BE3A3;
+    /* ===== BEFORE / AFTER COMPARISON SLIDER ===== */
+    .compare-section {
+      margin: 5rem 0;
+    }
+
+    .compare-controls {
+      display: flex;
+      justify-content: center;
+      gap: 0.65rem;
+      margin-bottom: 1.2rem;
+      flex-wrap: wrap;
+    }
+
+    .preset-btn {
+      background: rgba(13, 20, 34, 0.85);
+      border: 1px solid var(--border-bright);
+      color: var(--text-dim);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.76rem;
+      padding: 0.4rem 0.9rem;
+      border-radius: 99px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .preset-btn:hover {
+      border-color: var(--accent);
+      color: #fff;
+      background: rgba(79, 156, 255, 0.14);
+    }
+
+    .compare-wrapper {
+      position: relative;
+      height: 360px;
+      border-radius: 26px;
+      overflow: hidden;
+      border: 1px solid var(--border-bright);
+      user-select: none;
+      touch-action: none;
+      cursor: ew-resize;
+      box-shadow: 0 25px 50px -20px rgba(0, 0, 0, 0.85);
+    }
+
+    .compare-pane {
+      position: absolute;
+      inset: 0;
+      padding: 2.2rem 2.5rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .pane-after {
+      background: linear-gradient(135deg, #0E1726, #132038);
+    }
+
+    .pane-before {
+      background: #090C13;
+      clip-path: inset(0 50% 0 0);
+      will-change: clip-path;
+    }
+
+    .pane-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 0.32rem 0.8rem;
+      border-radius: 99px;
+      margin-bottom: 1.1rem;
+      width: fit-content;
+    }
+
+    .pane-before .pane-badge {
+      background: rgba(251, 113, 133, 0.15);
+      color: var(--rose);
+      border: 1px solid rgba(251, 113, 133, 0.35);
+    }
+
+    .pane-after .pane-badge {
+      background: rgba(74, 222, 128, 0.15);
+      color: var(--green);
+      border: 1px solid rgba(74, 222, 128, 0.35);
+    }
+
+    .compare-code {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.86rem;
+      line-height: 1.7;
+      color: #94A3B8;
+    }
+
+    .compare-after-grid {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 1.5rem;
+      align-items: center;
+      max-width: 920px;
+    }
+
+    .after-chips {
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+    }
+
+    .a-chip {
+      background: rgba(79, 156, 255, 0.14);
+      border: 1px solid rgba(79, 156, 255, 0.35);
+      padding: 0.65rem 1rem;
+      border-radius: 12px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.82rem;
+      color: #E2E8F0;
+      display: flex;
+      justify-content: space-between;
+    }
+
+    .compare-divider {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 50%;
+      width: 3px;
+      transform: translateX(-50%);
+      background: var(--accent);
+      cursor: ew-resize;
+      box-shadow: 0 0 18px var(--accent);
+      z-index: 10;
+      will-change: left;
+    }
+
+    .compare-handle {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: var(--accent);
+      color: #060911;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.95rem;
+      font-weight: 800;
+      box-shadow: 0 0 25px rgba(79, 156, 255, 0.9);
+      transition: transform 0.15s ease;
+    }
+
+    .compare-wrapper:active .compare-handle {
+      transform: translate(-50%, -50%) scale(1.12);
+    }
+
+    /* ===== STUDENT FEEDBACK MARQUEE ===== */
+    .marquee-section {
+      margin: 5rem 0;
+      overflow: hidden;
+      mask-image: linear-gradient(90deg, transparent, black 10%, black 90%, transparent);
+      -webkit-mask-image: linear-gradient(90deg, transparent, black 10%, black 90%, transparent);
+    }
+
+    .marquee-track {
+      display: flex;
+      gap: 1.4rem;
+      width: max-content;
+      animation: marqueeScroll 34s linear infinite;
+    }
+
+    .marquee-track:hover {
+      animation-play-state: paused;
+    }
+
+    @keyframes marqueeScroll {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    .quote-card {
+      width: 340px;
+      background: rgba(13, 20, 34, 0.85);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 1.5rem;
+      flex-shrink: 0;
+    }
+
+    .quote-card p {
+      font-size: 0.9rem;
+      color: #CBD5E1;
+      margin-bottom: 1rem;
+    }
+
+    .quote-author {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.78rem;
+      font-family: 'JetBrains Mono', monospace;
+      color: var(--orange);
     }
 
     /* ===== DOCS SECTION ===== */
@@ -1299,44 +1399,36 @@
 
     .docs-tabs {
       display: flex;
-      gap: 0.5rem;
-      margin-bottom: 2rem;
+      gap: 0.6rem;
+      margin-bottom: 1.8rem;
       flex-wrap: wrap;
       justify-content: center;
     }
 
     .docs-tab {
-      background: rgba(255, 255, 255, 0.03);
-      border: 1px solid #2A3448;
+      background: rgba(13, 20, 34, 0.85);
+      border: 1px solid var(--border);
       color: var(--text-dim);
-      padding: 0.6rem 1.5rem;
-      border-radius: 60px;
+      padding: 0.6rem 1.4rem;
+      border-radius: 99px;
       font-weight: 600;
-      font-size: 0.9rem;
+      font-size: 0.88rem;
       cursor: pointer;
-      transition: all 0.3s ease;
+      transition: all 0.25s ease;
     }
 
-    .docs-tab.active {
-      background: rgba(79, 156, 255, 0.15);
-      border-color: var(--accent);
-      color: white;
-      box-shadow: 0 0 20px rgba(79, 156, 255, 0.2);
-    }
-
+    .docs-tab.active,
     .docs-tab:hover {
+      background: rgba(79, 156, 255, 0.16);
       border-color: var(--accent);
-      color: white;
-      transform: translateY(-2px);
+      color: #fff;
     }
 
     .docs-content {
-      background: rgba(18, 26, 38, 0.7);
-      backdrop-filter: blur(8px);
-      -webkit-backdrop-filter: blur(8px);
+      background: rgba(13, 20, 34, 0.85);
       border: 1px solid var(--border);
-      border-radius: 28px;
-      padding: 2.5rem;
+      border-radius: 26px;
+      padding: 2.3rem;
     }
 
     .docs-pane {
@@ -1345,241 +1437,152 @@
 
     .docs-pane.active {
       display: block;
-      animation: paneReveal 0.4s ease-out;
+      animation: paneFade 0.35s ease;
     }
 
-    @keyframes paneReveal {
-      from {
-        opacity: 0;
-        transform: translateY(10px);
-      }
-
-      to {
-        opacity: 1;
-        transform: translateY(0);
-      }
+    @keyframes paneFade {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
     }
 
     .docs-pane h3 {
-      font-size: 1.4rem;
-      font-weight: 700;
-      margin-bottom: 1rem;
-      color: var(--text);
+      font-size: 1.35rem;
+      margin-bottom: 0.75rem;
     }
 
     .docs-pane h4 {
-      font-size: 1.1rem;
-      font-weight: 600;
-      margin: 1.5rem 0 0.75rem;
-      color: #AACBFF;
+      color: #93C5FD;
+      margin: 1.35rem 0 0.5rem;
+      font-size: 1.02rem;
     }
 
     .docs-pane p {
       color: var(--text-dim);
-      font-size: 0.95rem;
-      margin-bottom: 1rem;
+      font-size: 0.94rem;
+      margin-bottom: 0.85rem;
     }
 
     .docs-pane code {
-      background: #0A0F17;
-      border: 1px solid #1F2C42;
-      border-radius: 6px;
+      background: #060911;
+      border: 1px solid var(--border);
       padding: 0.15rem 0.45rem;
+      border-radius: 6px;
       font-family: 'JetBrains Mono', monospace;
-      font-size: 0.85rem;
-      color: #A5E6A5;
+      font-size: 0.83rem;
+      color: var(--green);
     }
 
     .docs-pane pre {
-      background: #0A0F17;
-      border: 1px solid #1F2C42;
-      border-radius: 12px;
-      padding: 1.25rem;
+      background: #060911;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1.1rem;
       overflow-x: auto;
-      margin: 1rem 0;
+      margin: 0.9rem 0;
     }
 
     .docs-pane pre code {
-      background: transparent;
       border: none;
       padding: 0;
-      color: #B0C8FF;
-      font-size: 0.85rem;
-      line-height: 1.6;
-      white-space: pre-wrap;
-      word-break: break-word;
+      color: #BFDBFE;
     }
 
-    .docs-pane .note {
-      background: rgba(79, 156, 255, 0.08);
+    .docs-note {
+      background: rgba(79, 156, 255, 0.09);
       border-left: 3px solid var(--accent);
-      border-radius: 0 10px 10px 0;
-      padding: 1rem 1.25rem;
-      margin: 1.25rem 0;
+      padding: 0.95rem 1.2rem;
+      border-radius: 0 12px 12px 0;
+      color: #CBD5E1;
       font-size: 0.9rem;
-      color: #C6D2E6;
+      margin-top: 1.2rem;
     }
 
-    .docs-pane .note i {
-      color: var(--accent);
-      margin-right: 0.5rem;
-    }
-
-    /* ===== JNTU STRIP ===== */
-    .jntu-strip {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 1.5rem;
-      flex-wrap: wrap;
-      margin: 2rem 0;
-      padding: 1.25rem 2rem;
-      background: rgba(245, 130, 32, 0.04);
-      border-radius: 20px;
-      border: 1px dashed rgba(245, 130, 32, 0.2);
-      transition: all 0.3s ease;
-    }
-
-    .jntu-strip:hover {
-      border-color: rgba(245, 130, 32, 0.5);
-      background: rgba(245, 130, 32, 0.07);
-    }
-
-    .jntu-strip .strip-item {
-      display: flex;
-      align-items: center;
-      gap: 0.6rem;
-      font-size: 0.85rem;
-      color: var(--text-dim);
-      transition: color 0.2s ease;
-    }
-
-    .jntu-strip .strip-item:hover {
-      color: var(--text);
-    }
-
-    .jntu-strip .strip-item i {
-      color: var(--orange);
-      font-size: 1rem;
-    }
-
-    .jntu-strip .strip-item strong {
-      color: var(--orange);
-    }
-
-    /* ===== DOWNLOAD ===== */
+    /* ===== MAGNETIC DOWNLOAD DOCK ===== */
     .download-section {
-      background: rgba(18, 26, 38, 0.8);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      border-radius: 48px;
-      padding: 3rem 2rem;
-      margin: 4rem 0 2rem;
-      border: 1px solid #28344A;
+      background: linear-gradient(160deg, rgba(16, 24, 40, 0.94), rgba(9, 14, 24, 0.98));
+      border: 1px solid var(--border-bright);
+      border-radius: 34px;
+      padding: 3.2rem 2rem;
+      margin: 4rem 0 2.5rem;
       text-align: center;
-      box-shadow: 0 30px 40px -20px black;
       position: relative;
       overflow: hidden;
-    }
-
-    .download-section::before {
-      content: '';
-      position: absolute;
-      top: -40%;
-      left: 50%;
-      transform: translateX(-50%);
-      width: 600px;
-      height: 600px;
-      background: radial-gradient(circle, rgba(245, 130, 32, 0.1), transparent 70%);
-      border-radius: 50%;
-      pointer-events: none;
-      animation: orbFloat 10s ease-in-out infinite alternate;
     }
 
     .download-section h2 {
-      font-size: 2.2rem;
+      font-size: clamp(1.9rem, 3.5vw, 2.5rem);
       font-weight: 900;
-      margin-bottom: 0.75rem;
-      position: relative;
+      margin-bottom: 0.65rem;
     }
 
-    .download-section>p {
+    .download-section > p {
       color: var(--text-dim);
-      margin-bottom: 2.5rem;
-      position: relative;
+      margin-bottom: 2.2rem;
     }
 
-    .download-buttons {
-      display: flex;
-      flex-wrap: wrap;
+    .magnetic-dock {
+      display: inline-flex;
+      align-items: center;
       justify-content: center;
-      gap: 1.2rem;
-      margin-bottom: 2rem;
-      position: relative;
+      gap: 1.1rem;
+      padding: 0.9rem 1.4rem;
+      background: rgba(6, 9, 17, 0.88);
+      border: 1px solid rgba(110, 150, 220, 0.25);
+      border-radius: 28px;
+      box-shadow: 0 20px 45px -15px rgba(0, 0, 0, 0.9);
+      flex-wrap: wrap;
     }
 
-    .download-btn {
-      background: rgba(255, 255, 255, 0.03);
-      border: 1px solid #2A384E;
-      border-radius: 80px;
-      padding: 1rem 2.2rem;
+    .dock-item {
+      background: #131D30;
+      border: 1px solid rgba(110, 150, 220, 0.22);
+      color: white;
+      text-decoration: none;
+      padding: 1rem 1.8rem;
+      border-radius: 20px;
       display: flex;
       align-items: center;
-      gap: 1rem;
-      font-weight: 600;
-      color: white;
+      gap: 0.85rem;
+      font-weight: 700;
+      font-size: 1rem;
       cursor: pointer;
-      transition: all 0.3s cubic-bezier(0.2, 0.9, 0.3, 1);
-      font-size: 1.05rem;
-      min-width: 180px;
-      justify-content: center;
-      position: relative;
-      overflow: hidden;
+      transition: transform 0.22s cubic-bezier(0.2, 1.4, 0.4, 1), border-color 0.25s ease, box-shadow 0.25s ease;
     }
 
-    .download-btn::before {
-      content: '';
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(135deg, rgba(79, 156, 255, 0.15), rgba(245, 130, 32, 0.15));
-      opacity: 0;
-      transition: opacity 0.3s ease;
+    .dock-item i {
+      font-size: 1.65rem;
+      color: var(--accent);
+      transition: color 0.25s ease;
     }
 
-    .download-btn:hover::before {
-      opacity: 1;
+    .dock-item:hover {
+      border-color: var(--orange);
+      box-shadow: 0 14px 30px -10px rgba(245, 130, 32, 0.45);
     }
 
-    .download-btn>* {
-      position: relative;
-      z-index: 1;
-    }
-
-    .download-btn i {
-      font-size: 1.6rem;
-      color: #6AA9FF;
-      transition: all 0.3s ease;
-    }
-
-    .download-btn:hover {
-      border-color: var(--accent);
-      transform: scale(1.05) translateY(-2px);
-      box-shadow: 0 15px 30px -12px var(--accent);
-    }
-
-    .download-btn:hover i {
+    .dock-item:hover i {
       color: var(--orange);
-      transform: rotate(-8deg) scale(1.1);
     }
 
-    .download-note {
-      font-size: 0.8rem;
+    .dock-meta {
+      text-align: left;
+    }
+
+    .dock-meta small {
+      display: block;
+      font-size: 0.7rem;
+      font-weight: 500;
+      color: var(--text-dim);
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    .download-cert {
+      margin-top: 1.6rem;
+      font-size: 0.82rem;
       color: var(--text-muted);
-      margin-top: 1rem;
-      position: relative;
     }
 
-    .download-note .JSpiders-highlight {
+    .download-cert span {
       color: var(--orange);
       font-weight: 600;
     }
@@ -1588,793 +1591,1055 @@
     .footer {
       display: flex;
       justify-content: space-between;
+      align-items: center;
       flex-wrap: wrap;
       gap: 1rem;
-      padding: 2rem 0 1rem;
+      padding: 2rem 0 2.5rem;
+      border-top: 1px solid var(--border);
       color: var(--text-muted);
       font-size: 0.85rem;
-      border-top: 1px solid #1A2332;
-      margin-top: 1.5rem;
     }
 
-    .footer .JSpiders-link {
+    .footer strong {
       color: var(--orange);
-      font-weight: 600;
-      cursor: pointer;
-      transition: color 0.2s ease;
     }
 
-    .footer .JSpiders-link:hover {
-      color: #FF9E4A;
+    /* ===== REVEAL UTILITY ===== */
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.65s ease, transform 0.65s cubic-bezier(0.2, 0.9, 0.3, 1);
     }
 
-    /* ===== ANIMATIONS ===== */
-    @keyframes fadeUp {
-      from {
-        opacity: 0;
-        transform: translateY(30px);
-      }
-
-      to {
-        opacity: 1;
-        transform: translateY(0);
-      }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
     }
 
     /* ===== RESPONSIVE ===== */
-    @media (max-width: 768px) {
-      .navbar {
-        flex-direction: column;
-        align-items: stretch;
-        position: relative;
+    @media (max-width: 1024px) {
+      .workflow-grid {
+        grid-template-columns: repeat(2, 1fr);
       }
+    }
 
-      .nav-links {
-        justify-content: center;
-        gap: 1.2rem;
-      }
-
+    @media (max-width: 960px) {
       .hero {
-        flex-direction: column;
-        padding-top: 0.5rem;
+        grid-template-columns: 1fr;
+        padding-top: 2rem;
       }
-
-      .hero-content {
-        text-align: center;
+      .dbg-body {
+        grid-template-columns: 1fr;
       }
-
-      .hero p {
-        margin-left: auto;
-        margin-right: auto;
+      .dbg-code {
+        border-right: none;
+        border-bottom: 1px solid var(--border);
       }
-
-      .hero-cta {
-        justify-content: center;
+      .span-7, .span-5, .span-6, .span-4 {
+        grid-column: span 12;
       }
-
-      .use-case-section {
-        flex-direction: column;
-      }
-
-      .download-btn {
-        min-width: 140px;
-        padding: 0.9rem 1.2rem;
-        font-size: 0.95rem;
-      }
-
-      .section-title {
-        font-size: 1.8rem;
-      }
-
-      .JSpiders-banner {
-        flex-direction: column;
-        text-align: center;
-        padding: 2rem 1.5rem;
-      }
-
-      .JSpiders-stats {
-        justify-content: center;
-      }
-
-      .docs-content {
-        padding: 1.5rem;
+      .compare-after-grid {
+        grid-template-columns: 1fr;
       }
     }
 
-    @media (max-width: 480px) {
-      .container {
-        padding: 1rem;
+    @media (max-width: 640px) {
+      .stack-nav {
+        display: none;
       }
-
-      .hero h1 {
-        font-size: 2.1rem;
+      .workflow-grid {
+        grid-template-columns: 1fr;
       }
-
-      .download-buttons {
-        flex-direction: column;
-        align-items: stretch;
+      .compare-wrapper {
+        height: 430px;
       }
-
-      .download-btn {
-        justify-content: center;
-      }
-
-      .JSpiders-stats {
-        gap: 1.5rem;
-      }
-
-      .trace-step-row {
-        flex-wrap: wrap;
-      }
-
-      .JSpiders-banner h2 {
-        font-size: 1.4rem;
-      }
-
-      .download-section h2 {
-        font-size: 1.8rem;
-      }
-    }
-
-    /* ===== CUSTOM SCROLLBAR ===== */
-    ::-webkit-scrollbar {
-      width: 8px;
-    }
-
-    ::-webkit-scrollbar-track {
-      background: var(--bg);
-    }
-
-    ::-webkit-scrollbar-thumb {
-      background: #2A3850;
-      border-radius: 20px;
-    }
-
-    ::-webkit-scrollbar-thumb:hover {
-      background: #3F5A7A;
     }
   </style>
 </head>
 
 <body>
+  <div class="scroll-progress" id="scrollProgress"></div>
   <div class="bg-glow"></div>
-  <div class="bg-particles" id="particles"></div>
   <div class="bg-grid"></div>
+  <div class="bg-particles" id="particles"></div>
+
+  <!-- Call-Stack Breadcrumb Navbar -->
+  <div class="navbar-wrap" id="navbar">
+    <nav class="navbar">
+      <div class="logo" onclick="window.scrollTo({top:0,behavior:'smooth'})">
+        <div class="logo-icon"><i class="fas fa-code-branch"></i></div>
+        <span>JTrace</span>
+        <span class="creator-pill">By Prem Shahane</span>
+      </div>
+
+      <div class="stack-nav" id="stackNav">
+        <a href="#hero" data-sec="hero" class="active-frame">JTrace.main()</a>
+        <span class="sep">→</span>
+        <a href="#features" data-sec="features">features()</a>
+        <span class="sep">→</span>
+        <a href="#dsa-lab" data-sec="dsa-lab">dsaLab()</a>
+        <span class="sep">→</span>
+        <a href="#exams" data-sec="exams">exams()</a>
+        <span class="sep">→</span>
+        <a href="#compare" data-sec="compare">diff()</a>
+        <span class="sep">→</span>
+        <a href="#docs" data-sec="docs">docs()</a>
+      </div>
+
+      <a href="#download" class="nav-cta"><i class="fas fa-download"></i> Download</a>
+    </nav>
+  </div>
 
   <div class="container">
-    <!-- Navigation -->
-    <header class="navbar" id="navbar">
-      <div class="logo" onclick="window.scrollTo({top:0,behavior:'smooth'})">
-        <i class="fas fa-code"></i>
-        <span>JTrace <span class="JSpiders-badge">By Prem Shahane</span></span>
-      </div>
-      <div class="nav-links">
-        <a href="#features">Features</a>
-        <a href="#trace">Trace</a>
-        <a href="#docs">Docs</a>
-        <a href="#download" class="btn-outline"><i class="fas fa-download" style="margin-right: 6px;"></i> Download</a>
-      </div>
-    </header>
-
-    <!-- Hero -->
-    <section class="hero">
+    <!-- Hero + Live Time-Travel Debugger -->
+    <section class="hero" id="hero">
       <div class="hero-content">
         <div class="hero-badge">
-          <i class="fas fa-bolt"></i> v2.4 · Trace & execute Java
-          <span class="sponsor">· JSpiders JNTU</span>
+          <span class="pulse-dot"></span>
+          <span>v3.0 · Java Executor, Visualizer &amp; Exam Suite · <strong style="color:var(--orange)">JSpiders JNTU</strong></span>
         </div>
         <h1>
           Run Java.<br>
-          <span class="gradient-text">See every step.</span>
+          <span class="gradient-text">Rewind every step.</span>
         </h1>
-        <p>
-          A powerful desktop app by <strong>JSpiders JNTU</strong> that compiles and executes Java code with
-          line‑by‑line tracing, variable inspection, and a beautiful console — all without leaving your flow.
+        <p class="hero-sub">
+          The all-in-one desktop platform for <strong>JSpiders JNTU</strong>—combining line-by-line Java time-travel tracing, 16 interactive DSA visualizers, and proctored Java &amp; SQL assessments.
         </p>
-        <div class="hero-cta">
-          <button class="btn-primary"
-            onclick="document.getElementById('download').scrollIntoView({behavior:'smooth'})"><i
-              class="fas fa-rocket"></i> Get started free</button>
+        <div class="hero-actions">
+          <a href="#download" class="btn-primary"><i class="fas fa-rocket"></i> Get JTrace Free</a>
+          <a href="#exams" class="btn-secondary"><i class="fas fa-shield-halved"></i> Explore Exam Suite</a>
+        </div>
+        <div class="hero-kbd-hint">
+          <span>Interactive Trace Controls:</span>
+          <span class="kbd">←</span>
+          <span class="kbd">→</span>
+          <span>Step</span>
+          <span class="kbd">Space</span>
+          <span>Play/Pause</span>
         </div>
       </div>
-      <div class="hero-visual">
-        <div class="floating-card">
-          <div class="card-header">
-            <span class="dot red"></span>
-            <span class="dot yellow"></span>
-            <span class="dot green"></span>
-            <span class="title">Main.java</span>
-            <span class="jntu-tag">JNTU</span>
+
+      <!-- Interactive Step-by-Step Debugger Widget -->
+      <div class="debugger-window" id="debuggerWindow">
+        <div class="dbg-toolbar">
+          <div class="window-dots">
+            <span class="w-dot r"></span>
+            <span class="w-dot y"></span>
+            <span class="w-dot g"></span>
+            <span class="dbg-file">RecursionDemo.java</span>
           </div>
-          <div class="code-line"><span class="line-num">1</span><span class="line-code"><span class="keyword">public
-                class</span> Main {</span></div>
-          <div class="code-line"><span class="line-num">2</span><span class="line-code"> <span class="keyword">public
-                static void</span> main(String[] args) {</span></div>
-          <div class="code-line"><span class="line-num">3</span><span class="line-code"> System.out.println(<span
-                class="string">"Hello from bundled Java!"</span>);</span></div>
-          <div class="code-line"><span class="line-num">4</span><span class="line-code"> <span
-                class="keyword">for</span> (<span class="keyword">int</span> i = 0; i &lt; 5; i++) {</span></div>
-          <div class="code-line"><span class="line-num">5</span><span class="line-code"> System.out.println(<span
-                class="string">"i = "</span> + i);</span></div>
-          <div class="code-line"><span class="line-num">6</span><span class="line-code"> }</span></div>
-          <div class="code-line"><span class="line-num">7</span><span class="line-code"> }</span></div>
-          <div class="code-line"><span class="line-num">8</span><span class="line-code">}</span></div>
-          <div class="trace-demo">
-            <div class="var-chip"><i class="fas fa-cube"></i> i = <span class="val">2</span></div>
-            <div class="var-chip"><i class="fas fa-arrow-right"></i> line 5</div>
+          <div class="dbg-controls">
+            <button class="dbg-btn" id="stepBackBtn" title="Step Backward (Left Arrow)"><i class="fas fa-step-backward"></i></button>
+            <button class="dbg-btn" id="playPauseBtn"><i class="fas fa-pause"></i> Auto</button>
+            <button class="dbg-btn" id="stepFwdBtn" title="Step Forward (Right Arrow)"><i class="fas fa-step-forward"></i></button>
           </div>
+        </div>
+
+        <div class="dbg-body">
+          <div class="dbg-code" id="dbgCode">
+            <div class="c-line" data-line="1"><span class="c-num">1</span><span class="c-text"><span class="kw">public class</span> RecursionDemo {</span></div>
+            <div class="c-line" data-line="2"><span class="c-num">2</span><span class="c-text">  <span class="kw">static int</span> <span class="fn">fact</span>(<span class="kw">int</span> n) {</span></div>
+            <div class="c-line" data-line="3"><span class="c-num">3</span><span class="c-text">    <span class="kw">if</span> (n &lt;= <span class="num">1</span>) <span class="kw">return</span> <span class="num">1</span>;</span></div>
+            <div class="c-line" data-line="4"><span class="c-num">4</span><span class="c-text">    <span class="kw">return</span> n * <span class="fn">fact</span>(n - <span class="num">1</span>);</span></div>
+            <div class="c-line" data-line="5"><span class="c-num">5</span><span class="c-text">  }</span></div>
+            <div class="c-line" data-line="6"><span class="c-num">6</span><span class="c-text">  <span class="kw">public static void</span> <span class="fn">main</span>(String[] a) {</span></div>
+            <div class="c-line" data-line="7"><span class="c-num">7</span><span class="c-text">    <span class="kw">int</span> res = <span class="fn">fact</span>(<span class="num">3</span>);</span></div>
+            <div class="c-line" data-line="8"><span class="c-num">8</span><span class="c-text">    System.out.println(<span class="str">"Ans: "</span> + res);</span></div>
+            <div class="c-line" data-line="9"><span class="c-num">9</span><span class="c-text">  }</span></div>
+            <div class="c-line" data-line="10"><span class="c-num">10</span><span class="c-text">}</span></div>
+          </div>
+
+          <div class="dbg-inspector">
+            <div>
+              <div class="insp-label">
+                <span>JVM Call Stack</span>
+                <span id="frameDepth">Depth: 1</span>
+              </div>
+              <div class="stack-frames" id="stackFrames"></div>
+            </div>
+
+            <div>
+              <div class="insp-label"><span>Active Scope Watch</span></div>
+              <div class="heap-watch" id="heapWatch"></div>
+            </div>
+
+            <div>
+              <div class="insp-label"><span>Execution Event</span></div>
+              <div class="dbg-status" id="dbgStatus">Invoke main(String[])</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="dbg-scrubber">
+          <input type="range" id="traceSlider" min="0" max="9" value="0">
+          <span class="step-counter" id="stepCounter">Step 1 / 10</span>
         </div>
       </div>
     </section>
 
     <!-- JSpiders JNTU Banner -->
-    <div class="JSpiders-banner reveal">
+    <section class="jspiders-banner reveal">
       <div>
-        <h2>Proudly brought to you by <span class="highlight">JSpiders JNTU</span></h2>
-        <p>India's leading Java training institute — empowering thousands of students with industry‑ready skills. JTrace
-          is our gift to the developer community.</p>
+        <h2>Empowering developers at <span>JSpiders JNTU</span></h2>
+        <p>Built specifically to train, visualize, and assess thousands of Java &amp; SQL learners—combining instant local execution with campus-verified technical exams.</p>
       </div>
-      <div class="JSpiders-stats">
-        <div class="JSpiders-stat">
-          <div class="number">50000+</div>
-          <div class="label">Students Trained</div>
+      <div class="stats-row">
+        <div class="stat-box">
+          <div class="num" data-target="50000" data-suffix="+">0</div>
+          <div class="lbl">Students Trained</div>
         </div>
-        <div class="JSpiders-stat">
-          <div class="number">20+</div>
-          <div class="label">Years of Excellence</div>
+        <div class="stat-box">
+          <div class="num" data-target="16" data-suffix="">0</div>
+          <div class="lbl">DSA Visualizers</div>
         </div>
-        <div class="JSpiders-stat">
-          <div class="number">100%</div>
-          <div class="label">Placement Support</div>
+        <div class="stat-box">
+          <div class="num" data-target="100" data-suffix="%">0</div>
+          <div class="lbl">Offline Resilient</div>
         </div>
       </div>
-    </div>
+    </section>
 
-    <!-- Features -->
+    <!-- 4-Stage Learning Workflow -->
+    <section class="workflow-section reveal">
+      <div class="sec-head">
+        <span class="sec-kicker">// END-TO-END LEARNING LOOP</span>
+        <h2 class="sec-title scramble-title" data-text="From first print statement to placement">From first print statement to placement</h2>
+        <p class="sec-sub">A cohesive workflow designed around how students actually learn core Java, DSA, and SQL.</p>
+      </div>
+
+      <div class="workflow-grid">
+        <div class="wf-card">
+          <span class="wf-step-num">01 · CODE</span>
+          <h3>Instant System JDK Execution</h3>
+          <p>Automatically detects your installed System JDK 17+ to compile and run programs in under 200ms.</p>
+        </div>
+        <div class="wf-card">
+          <span class="wf-step-num">02 · REWIND</span>
+          <h3>Time-Travel Frame Tracing</h3>
+          <p>Scrub backward through loops, recursion trees, and object mutations without cluttering code.</p>
+        </div>
+        <div class="wf-card">
+          <span class="wf-step-num">03 · VISUALIZE</span>
+          <h3>16 Interactive DSA Labs</h3>
+          <p>Watch pointers, nodes, and sorting swaps animate in real time as algorithms execute.</p>
+        </div>
+        <div class="wf-card">
+          <span class="wf-step-num">04 · PROVE</span>
+          <h3>Proctored Campus Exams</h3>
+          <p>Take geofenced Java &amp; SQL assessments with offline-resilient result syncing.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Bento Grid Features -->
     <section id="features">
-      <h2 class="section-title reveal">Everything you need to master Java</h2>
-      <p class="section-subtitle reveal reveal-delay-1">Built with love by JSpiders JNTU — the same tool we use to train
-        thousands of students every year.</p>
-      <div class="features-grid">
-        <div class="feature-card reveal reveal-delay-1">
-          <div class="feature-icon"><i class="fas fa-bolt"></i></div>
-          <h3>Instant compile & run</h3>
-          <p>Bundled OpenJDK. No setup. Run any Java code in seconds, even offline.</p>
-          <ul>
-            <li><i class="fas fa-check-circle"></i> Bundled JDK 17+ included</li>
-            <li><i class="fas fa-check-circle"></i> No external dependencies</li>
-            <li><i class="fas fa-check-circle"></i> Works on Mac, Windows, Linux</li>
-          </ul>
+      <div class="sec-head reveal">
+        <span class="sec-kicker">// JVM TELEMETRY &amp; TOOLING</span>
+        <h2 class="sec-title scramble-title" data-text="Everything you need to master Java">Everything you need to master Java</h2>
+        <p class="sec-sub">Engineered for speed, clarity, and deep conceptual understanding from day one.</p>
+      </div>
+
+      <div class="bento-grid">
+        <!-- Card 1: Instant Compile -->
+        <div class="bento-card span-7 reveal">
+          <div class="bento-icon"><i class="fas fa-bolt"></i></div>
+          <h3>Auto-Detected System JDK 17+</h3>
+          <p>Lightweight installer with zero bloat. JTrace automatically locates your machine's installed System JDK to compile and execute Java programs offline in milliseconds.</p>
+          <div class="pipeline-box">
+            <span class="pipe-node">Main.java</span>
+            <div class="pipe-beam"></div>
+            <span class="pipe-node" style="color:var(--accent)">System javac</span>
+            <div class="pipe-beam"></div>
+            <span class="pipe-node" style="color:var(--green)">0.18s Output</span>
+          </div>
         </div>
-        <div class="feature-card reveal reveal-delay-2">
-          <div class="feature-icon"><i class="fas fa-shoe-prints"></i></div>
-          <h3>Step‑by‑step trace</h3>
-          <p>Watch variables change, loops iterate, and methods return in real time.</p>
-          <ul>
-            <li><i class="fas fa-check-circle"></i> Line‑by‑line execution</li>
-            <li><i class="fas fa-check-circle"></i> Live variable inspection</li>
-            <li><i class="fas fa-check-circle"></i> Call stack visualization</li>
-          </ul>
+
+        <!-- Card 2: Interactive DSA Visualizers -->
+        <div class="bento-card span-5 reveal">
+          <div class="bento-icon" style="color:var(--orange);border-color:rgba(245,130,32,0.3);background:rgba(245,130,32,0.12)"><i class="fas fa-chart-bar"></i></div>
+          <h3>16 Interactive DSA Visualizers</h3>
+          <p>Watch sorting swaps, binary trees, stacks, queues, and graph traversals animate step-by-step.</p>
+          <div class="dsa-header">
+            <span style="font-family:'JetBrains Mono',monospace;font-size:0.72rem;color:var(--text-muted)">Bubble Sort Preview</span>
+            <div style="display:flex;gap:0.4rem;">
+              <button class="mini-action-btn" id="dsaSwapBtn">Step Swap</button>
+              <button class="mini-action-btn" id="dsaShuffleBtn">Shuffle</button>
+            </div>
+          </div>
+          <div class="dsa-bars" id="dsaBars">
+            <div class="dsa-bar" style="height: 45%"></div>
+            <div class="dsa-bar" style="height: 85%"></div>
+            <div class="dsa-bar" style="height: 30%"></div>
+            <div class="dsa-bar" style="height: 95%"></div>
+            <div class="dsa-bar" style="height: 60%"></div>
+            <div class="dsa-bar" style="height: 75%"></div>
+            <div class="dsa-bar" style="height: 40%"></div>
+          </div>
         </div>
-        <div class="feature-card reveal reveal-delay-3">
-          <div class="feature-icon"><i class="fas fa-palette"></i></div>
-          <h3>Beautiful console</h3>
-          <p>Rich output, error highlighting, and a clean UI that stays out of your way.</p>
-          <ul>
-            <li><i class="fas fa-check-circle"></i> Syntax‑highlighted errors</li>
-            <li><i class="fas fa-check-circle"></i> Line numbers on failures</li>
-            <li><i class="fas fa-check-circle"></i> Scrollback & copy support</li>
-          </ul>
+
+        <!-- Card 3: Smart Stdin -->
+        <div class="bento-card span-5 reveal">
+          <div class="bento-icon" style="color:var(--cyan)"><i class="fas fa-keyboard"></i></div>
+          <h3>Smart System.in Detection</h3>
+          <p>Automatically detects <code>Scanner</code> and <code>BufferedReader</code> calls and prompts cleanly for multi-line input.</p>
+          <div class="stdin-box">
+            <div class="stdin-row">
+              <span style="color:var(--accent)">stdin &gt;</span>
+              <span class="stdin-typed" id="stdinTyped">JSpiders JNTU</span>
+            </div>
+          </div>
         </div>
-        <div class="feature-card reveal reveal-delay-4">
-          <div class="feature-icon"><i class="fas fa-save"></i></div>
-          <h3>Auto‑save & sidebar</h3>
-          <p>All your programs stay organized with automatic saving and quick access.</p>
-          <ul>
-            <li><i class="fas fa-check-circle"></i> Debounced auto‑save</li>
-            <li><i class="fas fa-check-circle"></i> Folder organization</li>
-            <li><i class="fas fa-check-circle"></i> Recent programs list</li>
-          </ul>
+
+        <!-- Card 4: Time-Travel State -->
+        <div class="bento-card span-7 reveal">
+          <div class="bento-icon" style="color:var(--accent2)"><i class="fas fa-history"></i></div>
+          <h3>Bi-Directional Time-Travel Stepping</h3>
+          <p>Missed why a loop terminated early or a reference turned null? Scrub backward through every recorded state change, loop condition evaluation, and method return value.</p>
         </div>
-        <div class="feature-card reveal reveal-delay-5">
-          <div class="feature-icon"><i class="fas fa-keyboard"></i></div>
-          <h3>Smart stdin handling</h3>
-          <p>Programs that read from System.in automatically get a prompt for input.</p>
-          <ul>
-            <li><i class="fas fa-check-circle"></i> Auto‑detects Scanner/BufferedReader</li>
-            <li><i class="fas fa-check-circle"></i> Multi‑line input dialog</li>
-            <li><i class="fas fa-check-circle"></i> Works with native & isolate runners</li>
-          </ul>
+
+        <!-- Card 5: Auto-save -->
+        <div class="bento-card span-6 reveal">
+          <div class="bento-icon" style="color:var(--green)"><i class="fas fa-folder-open"></i></div>
+          <h3>Debounced Auto-Save &amp; Workspace</h3>
+          <p>Every snippet you practice is automatically persisted locally with instant sidebar search and folder organization.</p>
         </div>
-        <div class="feature-card reveal reveal-delay-6">
-          <div class="feature-icon"><i class="fas fa-moon"></i></div>
-          <h3>Dark & light themes</h3>
-          <p>Easy on the eyes, day or night. Toggle with a single click.</p>
-          <ul>
-            <li><i class="fas fa-check-circle"></i> System theme detection</li>
-            <li><i class="fas fa-check-circle"></i> Persisted preference</li>
-            <li><i class="fas fa-check-circle"></i> Carefully tuned contrast</li>
-          </ul>
+
+        <!-- Card 6: Theme & Console -->
+        <div class="bento-card span-6 reveal">
+          <div class="bento-icon" style="color:var(--amber)"><i class="fas fa-terminal"></i></div>
+          <h3>Rich Error-Highlighted Console</h3>
+          <p>Compiler diagnostics highlight exact offending line numbers with clean stack traces and instant one-click copy.</p>
         </div>
       </div>
     </section>
 
-    <!-- Trace Section -->
-    <section id="trace" class="trace-section">
-      <h2 class="section-title reveal">Trace like a pro</h2>
-      <p class="section-subtitle reveal reveal-delay-1">See exactly what happens at each line. Hover over variables,
-        watch loops, and never guess again.</p>
-
-      <div class="trace-grid">
-        <div class="trace-card reveal reveal-delay-1">
-          <div class="trace-icon"><i class="fas fa-list-ol"></i></div>
-          <h3>Line‑by‑line execution</h3>
-          <p>Every statement is recorded. Step forward and backward through your program's history with full fidelity.
-          </p>
-        </div>
-        <div class="trace-card reveal reveal-delay-2">
-          <div class="trace-icon"><i class="fas fa-cubes"></i></div>
-          <h3>Live variable state</h3>
-          <p>See the exact value of every local variable, argument, and array element at each step.</p>
-        </div>
-        <div class="trace-card reveal reveal-delay-3">
-          <div class="trace-icon"><i class="fas fa-layer-group"></i></div>
-          <h3>Call stack visualization</h3>
-          <p>Watch methods push and pop in real time. Completed frames show their return values.</p>
-        </div>
-        <div class="trace-card reveal reveal-delay-4">
-          <div class="trace-icon"><i class="fas fa-terminal"></i></div>
-          <h3>Console output replay</h3>
-          <p>The console panel shows accumulated output up to the current step — no more guessing what printed when.</p>
-        </div>
-        <div class="trace-card reveal reveal-delay-5">
-          <div class="trace-icon"><i class="fas fa-search"></i></div>
-          <h3>Loop condition tracking</h3>
-          <p>For and while loop conditions are highlighted, and you can see exactly when they evaluate to true or false.
-          </p>
-        </div>
-        <div class="trace-card reveal reveal-delay-6">
-          <div class="trace-icon"><i class="fas fa-undo-alt"></i></div>
-          <h3>Return value resolution</h3>
-          <p>When a method returns, its return value is resolved and displayed on the completed frame.</p>
-        </div>
+    <!-- Interactive 16-DSA Lab Showcase -->
+    <section id="dsa-lab" class="dsa-showcase reveal">
+      <div class="sec-head" style="margin-bottom:1.8rem;">
+        <span class="sec-kicker">// INTERACTIVE DSA VISUALIZER REGISTRY</span>
+        <h2 class="sec-title scramble-title" data-text="16 Built-In Algorithm Labs">16 Built-In Algorithm Labs</h2>
+        <p class="sec-sub">Switch between core data structures below to preview how JTrace animates memory pointers and traversals.</p>
       </div>
 
-      <div class="trace-visual-demo reveal">
-        <div
-          style="font-size: 0.75rem; color: #6AA9FF; letter-spacing: 0.5px; margin-bottom: 0.75rem; font-weight: 600;">
-          TRACE · STEP 12/18 · MAIN.MAIN()</div>
-        <div class="trace-step-row" data-step="0">
-          <span class="step-badge">#10</span>
-          <span class="step-desc">i = 2 · line 4 (for condition: true)</span>
-          <div class="step-vars"><span>i = 2</span></div>
-        </div>
-        <div class="trace-step-row" data-step="1">
-          <span class="step-badge">#11</span>
-          <span class="step-desc">println("i = " + i) · line 5</span>
-          <div class="step-vars"><span>i = 2</span><span>output: "i = 2\n"</span></div>
-        </div>
-        <div class="trace-step-row" data-step="2">
-          <span class="step-badge">#12</span>
-          <span class="step-desc">i++ · line 4</span>
-          <div class="step-vars"><span>i = 3</span></div>
-        </div>
-        <div
-          style="margin-top: 1rem; padding-top: 1rem; border-top: 1px solid #1F2C42; display: flex; align-items: center; gap: 1rem; flex-wrap: wrap;">
-          <span style="color: #5C6E8A; font-size: 0.8rem;"><i class="fas fa-mouse-pointer"></i> Hover to scrub</span>
-          <span style="color: #5C6E8A; font-size: 0.8rem;"><i class="fas fa-arrow-left"></i> <i
-              class="fas fa-arrow-right"></i> Step controls</span>
-        </div>
+      <div class="dsa-mode-tabs" id="dsaModeTabs">
+        <button class="dsa-mode-btn active" data-mode="linkedlist">Singly LinkedList</button>
+        <button class="dsa-mode-btn" data-mode="bst">BST In-Order</button>
+        <button class="dsa-mode-btn" data-mode="stack">LIFO Stack</button>
+        <button class="dsa-mode-btn" data-mode="bfs">Graph BFS</button>
+      </div>
+
+      <div class="dsa-stage">
+        <div class="dsa-nodes-row" id="dsaNodesRow"></div>
+        <div class="dsa-caption" id="dsaCaption">Traversing head → node(20) → node(30) → null</div>
+      </div>
+
+      <div class="dsa-pill-cloud">
+        <span>Bubble Sort</span>
+        <span>Selection Sort</span>
+        <span>Insertion Sort</span>
+        <span>Merge Sort</span>
+        <span>Quick Sort</span>
+        <span>Binary Search</span>
+        <span>Singly LinkedList</span>
+        <span>Doubly LinkedList</span>
+        <span>Stack (Array/LL)</span>
+        <span>Queue &amp; Deque</span>
+        <span>Binary Search Tree</span>
+        <span>AVL Rotations</span>
+        <span>Min/Max Heap</span>
+        <span>Graph BFS</span>
+        <span>Graph DFS</span>
+        <span>Dijkstra Shortest Path</span>
       </div>
     </section>
 
-    <!-- Use case / demo section -->
-    <section class="use-case-section">
-      <div class="use-case-text reveal">
-        <h2>From beginner to pro,<br>we've got you covered.</h2>
-        <p>JSpiders JNTU students use JTrace to understand complex programs, debug assignments, and prepare for
-          interviews.</p>
-        <ul class="step-list">
-          <li>
-            <span class="step-number">1</span>
-            <div>Write or paste your Java code – or load a saved program.</div>
-          </li>
-          <li>
-            <span class="step-number">2</span>
-            <div>Hit <strong>Trace Step-by-Step</strong>. The app compiles and executes while recording every state
-              change.</div>
-          </li>
-          <li>
-            <span class="step-number">3</span>
-            <div>Scrub through events, inspect variable values, and see the call stack come alive.</div>
-          </li>
-        </ul>
+    <!-- Proctored Java & SQL Exam Engine Section -->
+    <section id="exams" class="exam-section">
+      <div class="sec-head reveal">
+        <span class="sec-kicker">// PROCTORED ASSESSMENT ENGINE</span>
+        <h2 class="sec-title scramble-title" data-text="Campus-Verified Java & SQL Exams">Campus-Verified Java &amp; SQL Exams</h2>
+        <p class="sec-sub">Built for high-integrity technical evaluations at JSpiders JNTU—with geofencing, anti-cheating protection.</p>
       </div>
-      <div class="use-case-visual reveal reveal-delay-2">
-        <div class="console-mock">
-          <div class="output-line"><span class="prompt">$</span> javac Main.java</div>
-          <div class="output-line"><span class="prompt">$</span> java Main</div>
-          <div class="output-line">Hello from bundled Java!</div>
-          <div class="output-line">i = 0</div>
-          <div class="output-line">i = 1</div>
-          <div class="output-line">i = 2</div>
-          <div class="output-line">i = 3</div>
-          <div class="output-line">i = 4</div>
-          <div class="output-line success"><i class="fas fa-check-circle"></i> Process finished with exit code 0</div>
-          <div style="margin-top: 1rem; border-top: 1px solid #1F2C42; padding-top: 0.8rem;">
-            <div style="color: #6AA9FF; font-size: 0.75rem; letter-spacing: 0.3px;">TRACE · step 12/18</div>
-            <div style="display: flex; gap: 1rem; margin-top: 0.6rem;">
-              <span style="background: #1D2A3F; padding: 0.2rem 0.8rem; border-radius: 30px; color: #B0D0FF;">i =
-                3</span>
-              <span style="background: #1D2A3F; padding: 0.2rem 0.8rem; border-radius: 30px; color: #B0D0FF;">line
-                5</span>
+
+      <div class="bento-grid">
+        <!-- Exam Card 1: Geofencing & Anti-Cheating -->
+        <div class="bento-card span-7 reveal">
+          <div class="bento-icon" style="color:var(--rose);border-color:rgba(251,113,133,0.3);background:rgba(251,113,133,0.12)">
+            <i class="fas fa-shield-halved"></i>
+          </div>
+          <h3>Geofenced Access &amp; Anti-Cheating Guard</h3>
+          <p>Exams unlock only within authorized campus coordinates with active screen protection, question randomization, negative marking, and strict time windows.</p>
+          <div class="exam-telemetry-bar">
+            <span class="exam-pill"><span class="radar-ring"></span> JNTU Geofence Verified</span>
+            <span class="exam-pill amber"><i class="fas fa-lock"></i> Screen Guard Active</span>
+            <span style="color:var(--text-dim)">Randomized Pool · Timed</span>
+          </div>
+        </div>
+
+        <!-- Exam Card 2: Java + SQL Modules -->
+        <div class="bento-card span-5 reveal">
+          <div class="bento-icon" style="color:var(--cyan);border-color:rgba(56,189,248,0.3);background:rgba(56,189,248,0.12)">
+            <i class="fas fa-database"></i>
+          </div>
+          <h3>Java &amp; SQL Assessment Tracks</h3>
+          <p>Evaluate core Java OOP, Collections, DSA coding challenges, and live SQL query execution in one unified exam environment.</p>
+          <div class="exam-tags">
+            <span class="exam-tag">Core Java &amp; OOP</span>
+            <span class="exam-tag">DSA Coding</span>
+            <span class="exam-tag">SQL Queries</span>
+            <span class="exam-tag">MCQs</span>
+          </div>
+        </div>
+
+        <!-- Exam Card 3: Interactive Offline-First Outbox Sync -->
+        <div class="bento-card span-12 reveal">
+          <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1.5rem;">
+            <div style="max-width:600px;">
+              <div class="bento-icon" style="color:var(--green);border-color:rgba(74,222,128,0.3);background:rgba(74,222,128,0.12)">
+                <i class="fas fa-cloud-arrow-up"></i>
+              </div>
+              <h3>Offline-First Submission Outbox</h3>
+              <p>Network drop mid-exam? Answers are saved immediately to encrypted local storage and automatically synced via a background retry queue the instant connectivity returns.</p>
+              <button class="mini-action-btn" id="simDropBtn" style="margin-top:0.85rem;">
+                <i class="fas fa-wifi"></i> Simulate Wi-Fi Drop
+              </button>
+            </div>
+            <div class="pipeline-box" id="outboxPipeline" style="min-width:300px;flex:1;max-width:480px;margin-top:0;">
+              <span class="pipe-node" id="nodeLocal" style="color:var(--amber)">Local Store</span>
+              <div class="pipe-beam"></div>
+              <span class="pipe-node" id="nodeOutbox" style="color:var(--accent)">Retry Outbox</span>
+              <div class="pipe-beam"></div>
+              <span class="pipe-node" id="nodeCloud" style="color:var(--green)">Cloud Synced</span>
             </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Docs Section -->
-    <section id="docs" class="docs-section">
-      <h2 class="section-title reveal">Documentation</h2>
-      <p class="section-subtitle reveal reveal-delay-1">Everything you need to get up and running with JTrace —
-        maintained by the JSpiders JNTU team.</p>
-
-      <div class="docs-tabs reveal">
-        <button class="docs-tab active" data-tab="quickstart">Quick Start</button>
-        <button class="docs-tab" data-tab="tracing">Tracing</button>
-        <button class="docs-tab" data-tab="shortcuts">Shortcuts</button>
-        <button class="docs-tab" data-tab="faq">FAQ</button>
+    <!-- Before / After Comparison Slider -->
+    <section id="compare" class="compare-section reveal">
+      <div class="sec-head">
+        <span class="sec-kicker">// STOP PRINTLN DEBUGGING</span>
+        <h2 class="sec-title scramble-title" data-text="See the difference in clarity">See the difference in clarity</h2>
+        <p class="sec-sub">Drag anywhere across the card—or use the quick buttons—to compare console print clutter against JTrace’s visual frame inspector.</p>
       </div>
 
-      <div class="docs-content reveal">
-        <!-- Quick Start -->
-        <div class="docs-pane active" id="quickstart">
-          <h3><i class="fas fa-rocket" style="color: #6AA9FF; margin-right: 8px;"></i> Quick Start</h3>
-          <p>Get up and running with JTrace in under a minute.</p>
+      <div class="compare-controls">
+        <button class="preset-btn" data-pct="100">Show 100% Println Chaos</button>
+        <button class="preset-btn" data-pct="50">50 / 50 Split</button>
+        <button class="preset-btn" data-pct="0">Show 100% JTrace Inspector</button>
+      </div>
 
-          <h4>1. Download the app</h4>
-          <p>Choose your platform from the <a href="#download" style="color: #6AA9FF;">download section</a>. JTrace is
-            available for macOS, Windows, and Linux. The bundled JDK means no separate Java installation is needed.</p>
-
-          <h4>2. Launch JTrace</h4>
-          <p>Open the app. You'll see the editor with a default "Hello World" program already loaded. The left sidebar
-            shows your saved programs.</p>
-
-          <h4>3. Write or paste Java code</h4>
-          <p>Replace the default code with your own Java program. Make sure your file contains a <code>main</code>
-            method:</p>
-          <pre><code>public class Main {
-    public static void main(String[] args) {
-        System.out.println("Hello, JTrace!");
-    }
-}</code></pre>
-
-          <div class="note">
-            <i class="fas fa-info-circle"></i> <strong>Package declarations are not supported.</strong> Keep your
-            classes in the default package (no <code>package</code> statement at the top).
-          </div>
-
-          <h4>4. Run or trace</h4>
-          <p>Click <strong>Run Console</strong> to compile and execute normally, or <strong>Trace Step-by-Step</strong>
-            to record every state change for line‑by‑line inspection.</p>
-
-          <h4>5. Save your work</h4>
-          <p>JTrace auto‑saves your program as you type (after a short debounce). The first time you want to name a
-            program, use the Save option. Saved programs appear in the sidebar for quick access.</p>
-        </div>
-
-        <!-- Tracing -->
-        <div class="docs-pane" id="tracing">
-          <h3><i class="fas fa-shoe-prints" style="color: #6AA9FF; margin-right: 8px;"></i> Tracing Guide</h3>
-          <p>The trace feature is the heart of JTrace. Here's how to make the most of it.</p>
-
-          <h4>Starting a trace</h4>
-          <p>Click <strong>Trace Step-by-Step</strong> in the bottom bar. JTrace will compile your program, execute it
-            with instrumentation, and open the trace screen.</p>
-
-          <h4>The trace screen layout</h4>
-          <p>The trace screen has three main panels:</p>
-          <ul style="color: #9AA6B8; font-size: 0.95rem; margin-left: 1.5rem; margin-bottom: 1rem;">
-            <li style="margin-bottom: 0.4rem;"><strong style="color: #C6D2E6;">Code panel (left)</strong> — shows your
-              source with the current line highlighted</li>
-            <li style="margin-bottom: 0.4rem;"><strong style="color: #C6D2E6;">Console panel (bottom‑left)</strong> —
-              accumulated output up to the current step</li>
-            <li><strong style="color: #C6D2E6;">Frames panel (right)</strong> — call stack with live variable values
-            </li>
-          </ul>
-
-          <h4>Navigating steps</h4>
-          <p>Use the step controls in the top bar to move forward and backward through recorded events. The current
-            event is highlighted in blue, and any variables that changed glow briefly.</p>
-
-          <h4>Inspecting variables</h4>
-          <p>Each frame in the frames panel shows its local variables and arguments. Hover over a frame to expand it.
-            The active frame is always expanded. Variables that changed on the current step get a subtle glow.</p>
-
-          <h4>Return values</h4>
-          <p>When a method returns, its frame moves to the "completed" section at the bottom of the frames panel, and
-            the resolved return value is displayed. If the method is <code>void</code>, it shows "void".</p>
-
-          <div class="note">
-            <i class="fas fa-lightbulb"></i> <strong>Tip:</strong> Use the trace feature to understand tricky recursion,
-            nested loops, and object state changes. It's like a debugger, but you can rewind.
+      <div class="compare-wrapper" id="compareWrapper">
+        <!-- AFTER (Right / Base Layer) -->
+        <div class="compare-pane pane-after">
+          <span class="pane-badge"><i class="fas fa-sparkles"></i> WITH JTRACE INSPECTOR</span>
+          <div class="compare-after-grid">
+            <div class="compare-code">
+              <span class="kw">for</span> (<span class="kw">int</span> i = <span class="num">0</span>; i &lt; arr.length; i++) {<br>
+              &nbsp;&nbsp;sum += arr[i]; <span style="color:var(--accent)">// ◀ Highlighted live</span><br>
+              }
+            </div>
+            <div class="after-chips">
+              <div class="a-chip"><span>int i</span><strong style="color:var(--cyan)">3</strong></div>
+              <div class="a-chip"><span>int sum</span><strong style="color:var(--green)">42</strong></div>
+              <div class="a-chip"><span>arr[3]</span><strong style="color:var(--amber)">15</strong></div>
+            </div>
           </div>
         </div>
 
-        <!-- Shortcuts -->
-        <div class="docs-pane" id="shortcuts">
-          <h3><i class="fas fa-keyboard" style="color: #6AA9FF; margin-right: 8px;"></i> Keyboard Shortcuts</h3>
-          <p>Work faster with these shortcuts. (Coming soon — we're actively adding more.)</p>
-
-          <h4>Editor</h4>
-          <pre><code>Ctrl / Cmd + S      Save program (manual)
-Ctrl / Cmd + Enter  Run console
-Ctrl / Cmd + Shift + Enter  Trace step-by-step
-Ctrl / Cmd + F      Format code
-Ctrl / Cmd + /      Toggle comment</code></pre>
-
-          <h4>Trace screen</h4>
-          <pre><code>← / →               Previous / next step
-Home / End          Jump to first / last step
-Space               Play / pause auto‑trace
-Esc                 Exit trace screen</code></pre>
-
-          <div class="note">
-            <i class="fas fa-info-circle"></i> Shortcuts are being expanded. Check back soon for a full list, or open an
-            issue on GitHub to request one.
+        <!-- BEFORE (Left / Clipped Layer) -->
+        <div class="compare-pane pane-before" id="paneBefore">
+          <span class="pane-badge"><i class="fas fa-bug"></i> WITHOUT JTRACE (PRINTLN CHAOS)</span>
+          <div class="compare-code">
+            System.out.println("DEBUG i=" + i);<br>
+            System.out.println("DEBUG sum before=" + sum);<br>
+            sum += arr[i];<br>
+            System.out.println("DEBUG sum after=" + sum);<br>
+            System.out.println("------ loop end ------");
           </div>
         </div>
 
-        <!-- FAQ -->
-        <div class="docs-pane" id="faq">
-          <h3><i class="fas fa-question-circle" style="color: #6AA9FF; margin-right: 8px;"></i> Frequently Asked
-            Questions</h3>
-
-          <h4>Does JTrace require Java to be installed?</h4>
-          <p>No. JTrace bundles a minimal JDK (including <code>javac</code> and <code>java</code>). You don't need any
-            external Java installation.</p>
-
-          <h4>What Java version does JTrace use?</h4>
-          <p>The bundled JDK is based on OpenJDK 17. It supports all modern Java features including records, sealed
-            classes, and switch expressions.</p>
-
-          <h4>Why doesn't my code with a <code>package</code> declaration work?</h4>
-          <p>JTrace currently only supports the default package. Remove the <code>package</code> line from your source
-            file. We're working on multi‑package support.</p>
-
-          <h4>How does the trace feature work?</h4>
-          <p>For most platforms, JTrace uses an interpreter that parses and executes your Java source directly,
-            recording every step. On macOS and Windows, it can also use the native JDK pipeline for faster execution.
-            The trace data is then presented in the trace screen.</p>
-
-          <h4>Is my code sent anywhere?</h4>
-          <p>No. Everything runs locally on your machine. JTrace never sends your code over the network. It's completely
-            offline and privacy‑first.</p>
-
-          <h4>Can I use JTrace for commercial projects?</h4>
-          <p>Yes. JTrace is free to use for personal and commercial projects. It's provided as‑is by JSpiders JNTU.</p>
-
-          <h4>How do I report a bug or request a feature?</h4>
-          <p>Reach out to the JSpiders JNTU team through the contact link in the footer, or open an issue on our GitHub
-            repository.</p>
-
-          <div class="note">
-            <i class="fas fa-graduation-cap"></i> <strong>JSpiders JNTU students:</strong> JTrace is the same tool used
-            in our Java training programs. Ask your instructor for access to exclusive learning resources.
-          </div>
+        <div class="compare-divider" id="compareDivider">
+          <div class="compare-handle"><i class="fas fa-arrows-alt-h"></i></div>
         </div>
       </div>
     </section>
 
-    <!-- JNTU Strip -->
-    <div class="jntu-strip reveal">
-      <div class="strip-item"><i class="fas fa-graduation-cap"></i> <strong>JSpiders JNTU</strong> — Empowering Java
-        developers</div>
-      <div class="strip-item"><i class="fas fa-users"></i> 50,000+ alumni placed</div>
-    </div>
-
-    <!-- Download section -->
-    <section class="download-section reveal" id="download">
-      <h2>Ready to run Java?</h2>
-      <p>Download JTrace for your platform. Free, offline, and fully featured — brought to you by <strong
-          style="color: #F58220;">JSpiders JNTU</strong>.</p>
-      <div class="download-buttons">
-
-        <a class="download-btn"
-          href="https://drive.google.com/file/d/1cOmUXr1nZd86MthCYWMbXjg2QfjwMaxW/view?usp=sharing"
-          download style="text-decoration: none; color: inherit;">
-          <i class="fab fa-apple"></i> macOS
-        </a>
-        <a href="https://drive.google.com/uc?export=download&id=12TI4ULi8f63sJ81iNDHHrEzvTrcsoIgY" 
-   class="download-btn" 
-   style="text-decoration: none;">
-  <i class="fab fa-windows"></i> Windows
-</a>
-        <div class="download-btn"
-          onclick="alert('Download for Linux – coming soon! Follow JSpiders JNTU for updates.')">
-          <i class="fab fa-linux"></i> Linux
+    <!-- Student Feedback Marquee -->
+    <section class="marquee-section reveal">
+      <div class="marquee-track">
+        <div class="quote-card">
+          <p>"Scrubbing backward through recursive calls finally made backtracking and merge sort click for me in one lab session."</p>
+          <div class="quote-author"><span>Java Full-Stack Batch</span><span>JSpiders JNTU</span></div>
+        </div>
+        <div class="quote-card">
+          <p>"Lightweight installer—JTrace detected my System JDK automatically and ran my first OOP assignment in seconds."</p>
+          <div class="quote-author"><span>Core Java Learner</span><span>JSpiders JNTU</span></div>
+        </div>
+        <div class="quote-card">
+          <p>"Even when lab Wi-Fi flickered during our SQL &amp; Java mock test, the offline outbox synced my answers automatically."</p>
+          <div class="quote-author"><span>Weekend Assessment Batch</span><span>JSpiders JNTU</span></div>
+        </div>
+        <div class="quote-card">
+          <p>"The 16 DSA visualizers bridge the exact gap between dry-running on paper and writing clean Java Collections code."</p>
+          <div class="quote-author"><span>DSA &amp; Placement Track</span><span>JSpiders JNTU</span></div>
+        </div>
+        <!-- Duplicated set for seamless infinite loop -->
+        <div class="quote-card">
+          <p>"Scrubbing backward through recursive calls finally made backtracking and merge sort click for me in one lab session."</p>
+          <div class="quote-author"><span>Java Full-Stack Batch</span><span>JSpiders JNTU</span></div>
+        </div>
+        <div class="quote-card">
+          <p>"Lightweight installer—JTrace detected my System JDK automatically and ran my first OOP assignment in seconds."</p>
+          <div class="quote-author"><span>Core Java Learner</span><span>JSpiders JNTU</span></div>
+        </div>
+        <div class="quote-card">
+          <p>"Even when lab Wi-Fi flickered during our SQL &amp; Java mock test, the offline outbox synced my answers automatically."</p>
+          <div class="quote-author"><span>Weekend Assessment Batch</span><span>JSpiders JNTU</span></div>
+        </div>
+        <div class="quote-card">
+          <p>"The 16 DSA visualizers bridge the exact gap between dry-running on paper and writing clean Java Collections code."</p>
+          <div class="quote-author"><span>DSA &amp; Placement Track</span><span>JSpiders JNTU</span></div>
         </div>
       </div>
-      <div class="download-note">
-        <i class="fas fa-shield-alt"></i> Bundled JDK included · No external dependencies · <span
-          class="JSpiders-highlight">JSpiders JNTU</span> certified
+    </section>
+
+    <!-- Docs Section -->
+    <section id="docs" class="docs-section reveal">
+      <div class="sec-head">
+        <span class="sec-kicker">// DOCUMENTATION</span>
+        <h2 class="sec-title scramble-title" data-text="Quick Start & Guides">Quick Start &amp; Guides</h2>
+        <p class="sec-sub">Maintained by Prem Shahane &amp; the JSpiders JNTU team.</p>
+      </div>
+
+      <div class="docs-tabs">
+        <button class="docs-tab active" data-tab="quickstart">Quick Start</button>
+        <button class="docs-tab" data-tab="tracing">Tracing Engine</button>
+        <button class="docs-tab" data-tab="examguide">Exam Mode</button>
+        <button class="docs-tab" data-tab="shortcuts">Shortcuts</button>
+        <button class="docs-tab" data-tab="faq">FAQ</button>
+      </div>
+
+      <div class="docs-content">
+        <div class="docs-pane active" id="quickstart">
+          <h3><i class="fas fa-rocket" style="color:var(--accent);margin-right:8px;"></i> Quick Start</h3>
+          <p>Ensure JDK 17+ is installed on your machine, download JTrace for your OS, and execute your first Java class immediately.</p>
+          <pre><code>public class Main {
+    public static void main(String[] args) {
+        System.out.println("Hello from JTrace!");
+    }
+}</code></pre>
+          <div class="docs-note">
+            <i class="fas fa-info-circle"></i> <strong>Default package only:</strong> Keep classes in the default package (omit <code>package ...;</code> declarations at the top of your file).
+          </div>
+        </div>
+
+        <div class="docs-pane" id="tracing">
+          <h3><i class="fas fa-shoe-prints" style="color:var(--accent);margin-right:8px;"></i> Using the Time-Travel Tracer</h3>
+          <p>Click <strong>Trace Step-by-Step</strong> to instrument and execute your program. Use the scrub bar or arrow keys to move forward and backward through execution frames.</p>
+          <h4>Three-Panel Workspace</h4>
+          <p>• <strong>Code Panel:</strong> Highlights active lines and loop conditions.<br>
+• <strong>Console Replay:</strong> Shows exact stdout accumulated up to the selected step.<br>
+• <strong>Frames Panel:</strong> Displays active stack frames, local variables, and resolved method return values.</p>
+        </div>
+
+        <div class="docs-pane" id="examguide">
+          <h3><i class="fas fa-shield-halved" style="color:var(--orange);margin-right:8px;"></i> Taking Campus Exams</h3>
+          <p>Switch to the <strong>Exams</strong> tab inside JTrace to view scheduled Java and SQL assessments for your JSpiders JNTU batch.</p>
+          <h4>Before You Start</h4>
+          <p>• Ensure location services are enabled so JTrace can verify your JSpiders JNTU campus geofence.<br>
+• Close external screen-recording or overlay tools before entering the proctored exam window.<br>
+• If internet connectivity fluctuates during submission, keep JTrace open—the built-in outbox automatically retries and confirms upload once reconnected.</p>
+        </div>
+
+        <div class="docs-pane" id="shortcuts">
+          <h3><i class="fas fa-keyboard" style="color:var(--accent);margin-right:8px;"></i> Keyboard Shortcuts</h3>
+          <pre><code>Ctrl / Cmd + S              Save program
+Ctrl / Cmd + Enter          Run in Console
+Ctrl / Cmd + Shift + Enter  Trace Step-by-Step
+Left / Right Arrow          Previous / Next trace step
+Space                       Play / Pause auto-trace</code></pre>
+        </div>
+
+        <div class="docs-pane" id="faq">
+          <h3><i class="fas fa-question-circle" style="color:var(--accent);margin-right:8px;"></i> Frequently Asked Questions</h3>
+          <h4>What JDK version do I need installed?</h4>
+          <p>JTrace uses your local System JDK (JDK 17 or higher). Make sure <code>javac</code> and <code>java</code> are available on your system PATH or <code>JAVA_HOME</code>.</p>
+          <h4>What happens if Wi-Fi disconnects during an exam?</h4>
+          <p>Your responses are persisted locally right away and queued in the submission outbox, syncing automatically as soon as your connection recovers.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Magnetic Download Dock -->
+    <section class="download-section reveal" id="download">
+      <h2>Ready to trace your Java code?</h2>
+      <p>Lightweight, fast, and powered by your System JDK 17+ — crafted for <strong>JSpiders JNTU</strong>.</p>
+
+      <div class="magnetic-dock" id="magneticDock">
+        <a class="dock-item"
+          href="https://www.dropbox.com/scl/fi/4ncy79l23a7bn612cr17j/JTrace-Installer.dmg?rlkey=th1qprks9bw8g3uyjxqb29rid&st=fgydnvai&dl=1"
+          download="JTrace-Installer.dmg">
+          <i class="fab fa-apple"></i>
+          <div class="dock-meta">
+            macOS
+            <small>JTrace.dmg</small>
+          </div>
+        </a>
+
+        <a class="dock-item"
+          href="https://www.dropbox.com/scl/fi/6f4ivwe3zlgqszjbwxp77/JTrace-Setup-v1.0.0.exe?rlkey=ad5av4cvvp7m6nk5juj6fn30y&st=psegow9o&dl=1"
+          download="JTrace-Setup-v1.0.0.exe">
+          <i class="fab fa-windows"></i>
+          <div class="dock-meta">
+            Windows
+            <small>JTrace.exe</small>
+          </div>
+        </a>
+      </div>
+
+      <div class="download-cert">
+        <i class="fas fa-shield-alt"></i> Requires System JDK 17+ · Proctored Exam Ready · <span>JSpiders JNTU</span> Certified
       </div>
     </section>
 
     <!-- Footer -->
     <footer class="footer">
-      <div>© 2025 JTrace · Built with ❤️ by <span class="JSpiders-link">Prem Shahane</span></div>
-      <div style="display: flex; gap: 2rem;">
-        <span><i class="fab fa-github"></i> GitHub</span>
-        <span><i class="fas fa-envelope"></i> Contact</span>
+      <div>© 2026 JTrace · Engineered by <strong>Prem Shahane</strong></div>
+      <div style="display:flex;gap:1.5rem;">
         <span><i class="fas fa-graduation-cap"></i> JSpiders JNTU</span>
+        <span><i class="fas fa-code"></i> System JDK 17+</span>
       </div>
     </footer>
   </div>
 
   <script>
-    document.addEventListener('DOMContentLoaded', function () {
-      // ===== PARTICLE SYSTEM =====
-      const particlesContainer = document.getElementById('particles');
-      const particleCount = 30;
-      for (let i = 0; i < particleCount; i++) {
+    document.addEventListener('DOMContentLoaded', () => {
+      // 1. AMBIENT PARTICLES
+      const particlesEl = document.getElementById('particles');
+      const colors = ['rgba(79,156,255,0.55)', 'rgba(162,116,255,0.5)', 'rgba(245,130,32,0.45)', 'rgba(56,189,248,0.5)'];
+      for (let i = 0; i < 32; i++) {
         const p = document.createElement('div');
         p.className = 'particle';
+        const size = 1.5 + Math.random() * 2.5;
+        p.style.width = size + 'px';
+        p.style.height = size + 'px';
         p.style.left = Math.random() * 100 + '%';
-        p.style.animationDuration = (12 + Math.random() * 18) + 's';
-        p.style.animationDelay = (Math.random() * 20) + 's';
-        p.style.width = p.style.height = (1 + Math.random() * 3) + 'px';
-        p.style.opacity = 0.2 + Math.random() * 0.4;
-        const colors = ['rgba(106,169,255,0.6)', 'rgba(162,116,255,0.5)', 'rgba(245,130,32,0.5)', 'rgba(92,229,255,0.5)'];
-        p.style.background = colors[Math.floor(Math.random() * colors.length)];
-        particlesContainer.appendChild(p);
+        p.style.background = colors[i % colors.length];
+        p.style.animationDuration = (14 + Math.random() * 16) + 's';
+        p.style.animationDelay = (Math.random() * 15) + 's';
+        particlesEl.appendChild(p);
       }
 
-      // ===== NAVBAR SCROLL EFFECT =====
+      // 2. NAVBAR SCROLL, SCROLL PROGRESS & ACTIVE CALL-STACK FRAME
       const navbar = document.getElementById('navbar');
-      window.addEventListener('scroll', () => {
-        navbar.classList.toggle('scrolled', window.scrollY > 20);
-      });
+      const scrollProgress = document.getElementById('scrollProgress');
+      const navLinks = document.querySelectorAll('#stackNav a');
+      const sections = ['hero', 'features', 'dsa-lab', 'exams', 'compare', 'docs'].map(id => document.getElementById(id));
 
-      // ===== SMOOTH SCROLL FOR NAV LINKS =====
-      document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-        anchor.addEventListener('click', function (e) {
-          const target = document.querySelector(this.getAttribute('href'));
-          if (target) {
-            e.preventDefault();
-            target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      window.addEventListener('scroll', () => {
+        const scrollTop = window.scrollY;
+        const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+        scrollProgress.style.width = (docHeight > 0 ? (scrollTop / docHeight) * 100 : 0) + '%';
+        navbar.classList.toggle('scrolled', scrollTop > 24);
+
+        let currentId = 'hero';
+        sections.forEach(sec => {
+          if (sec && scrollTop >= sec.offsetTop - 220) {
+            currentId = sec.id;
           }
+        });
+        navLinks.forEach(a => {
+          a.classList.toggle('active-frame', a.dataset.sec === currentId);
         });
       });
 
-      // ===== SCROLL REVEAL (IntersectionObserver) =====
-      const revealEls = document.querySelectorAll('.reveal');
+      // 3. INTERACTIVE TIME-TRAVEL HERO DEBUGGER + 3D TILT + KEYBOARD SHORTCUTS
+      const debuggerWindow = document.getElementById('debuggerWindow');
+      debuggerWindow.addEventListener('mousemove', (e) => {
+        const rect = debuggerWindow.getBoundingClientRect();
+        const x = (e.clientX - rect.left) / rect.width - 0.5;
+        const y = (e.clientY - rect.top) / rect.height - 0.5;
+        debuggerWindow.style.transform = `rotateY(${x * 6}deg) rotateX(${-y * 6}deg)`;
+      });
+      debuggerWindow.addEventListener('mouseleave', () => {
+        debuggerWindow.style.transform = '';
+      });
+
+      const traceSteps = [
+        { line: 6, status: 'Enter main(String[] a)', watch: ['args = String[0]'], frames: [{ fn: 'main()', vars: 'a = []' }] },
+        { line: 7, status: 'Call fact(3)', watch: ['n = 3', 'res = uninitialized'], frames: [{ fn: 'main()', vars: '' }, { fn: 'fact(n=3)', vars: 'n = 3' }] },
+        { line: 3, status: 'Check n <= 1 (3 <= 1 → false)', watch: ['n = 3', 'cond = false'], frames: [{ fn: 'main()', vars: '' }, { fn: 'fact(n=3)', vars: 'n = 3' }] },
+        { line: 4, status: 'Recurse → fact(2)', watch: ['n = 2', 'pending = 3 * fact(2)'], frames: [{ fn: 'main()', vars: '' }, { fn: 'fact(n=3)', vars: 'n = 3' }, { fn: 'fact(n=2)', vars: 'n = 2' }] },
+        { line: 4, status: 'Recurse → fact(1)', watch: ['n = 1', 'pending = 2 * fact(1)'], frames: [{ fn: 'main()', vars: '' }, { fn: 'fact(n=3)', vars: 'n = 3' }, { fn: 'fact(n=2)', vars: 'n = 2' }, { fn: 'fact(n=1)', vars: 'n = 1' }] },
+        { line: 3, status: 'Base case hit! return 1', watch: ['n = 1', 'retVal = 1'], frames: [{ fn: 'main()', vars: '' }, { fn: 'fact(n=3)', vars: 'n = 3' }, { fn: 'fact(n=2)', vars: 'n = 2' }, { fn: 'fact(n=1)', vars: 'n = 1', ret: '→ 1' }] },
+        { line: 4, status: 'fact(2) resolves 2 * 1 = 2', watch: ['n = 2', 'retVal = 2'], frames: [{ fn: 'main()', vars: '' }, { fn: 'fact(n=3)', vars: 'n = 3' }, { fn: 'fact(n=2)', vars: 'n = 2', ret: '→ 2' }] },
+        { line: 4, status: 'fact(3) resolves 3 * 2 = 6', watch: ['n = 3', 'retVal = 6'], frames: [{ fn: 'main()', vars: '' }, { fn: 'fact(n=3)', vars: 'n = 3', ret: '→ 6' }] },
+        { line: 7, status: 'Assign res = 6 in main()', watch: ['res = 6'], frames: [{ fn: 'main()', vars: 'res = 6' }] },
+        { line: 8, status: 'stdout: "Ans: 6" (Exit 0)', watch: ['res = 6', 'exitCode = 0'], frames: [{ fn: 'main()', vars: 'res = 6', ret: 'void' }] }
+      ];
+
+      let currentStep = 0;
+      let isPlaying = true;
+      const codeLines = document.querySelectorAll('#dbgCode .c-line');
+      const stackFramesEl = document.getElementById('stackFrames');
+      const heapWatchEl = document.getElementById('heapWatch');
+      const dbgStatusEl = document.getElementById('dbgStatus');
+      const frameDepthEl = document.getElementById('frameDepth');
+      const traceSlider = document.getElementById('traceSlider');
+      const stepCounter = document.getElementById('stepCounter');
+      const stepBackBtn = document.getElementById('stepBackBtn');
+      const stepFwdBtn = document.getElementById('stepFwdBtn');
+      const playPauseBtn = document.getElementById('playPauseBtn');
+
+      function renderTraceStep(idx) {
+        currentStep = Math.max(0, Math.min(traceSteps.length - 1, idx));
+        const data = traceSteps[currentStep];
+
+        codeLines.forEach(el => {
+          el.classList.toggle('active-line', Number(el.dataset.line) === data.line);
+        });
+
+        stackFramesEl.innerHTML = '';
+        data.frames.forEach((f, i) => {
+          const isTop = i === data.frames.length - 1;
+          const div = document.createElement('div');
+          div.className = 'frame-pill' + (isTop ? ' top-frame' : '') + (f.ret ? ' returning' : '');
+          div.innerHTML = `
+            <span><strong>${f.fn}</strong> <span style="color:var(--text-dim)">${f.vars}</span></span>
+            ${f.ret ? `<span class="frame-ret">${f.ret}</span>` : ''}
+          `;
+          stackFramesEl.appendChild(div);
+        });
+
+        heapWatchEl.innerHTML = data.watch.map(w => `<span class="var-badge">${w}</span>`).join('');
+        frameDepthEl.textContent = `Depth: ${data.frames.length}`;
+        dbgStatusEl.textContent = data.status;
+        traceSlider.value = currentStep;
+        stepCounter.textContent = `Step ${currentStep + 1} / ${traceSteps.length}`;
+        stepBackBtn.disabled = currentStep === 0;
+        stepFwdBtn.disabled = currentStep === traceSteps.length - 1;
+      }
+
+      renderTraceStep(0);
+
+      setInterval(() => {
+        if (isPlaying) {
+          renderTraceStep((currentStep + 1) % traceSteps.length);
+        }
+      }, 1700);
+
+      function pauseAuto() {
+        isPlaying = false;
+        playPauseBtn.innerHTML = '<i class="fas fa-play"></i> Play';
+        playPauseBtn.classList.add('playing');
+      }
+
+      function togglePlay() {
+        isPlaying = !isPlaying;
+        playPauseBtn.innerHTML = isPlaying ? '<i class="fas fa-pause"></i> Auto' : '<i class="fas fa-play"></i> Play';
+        playPauseBtn.classList.toggle('playing', !isPlaying);
+      }
+
+      playPauseBtn.addEventListener('click', togglePlay);
+      stepBackBtn.addEventListener('click', () => { pauseAuto(); renderTraceStep(currentStep - 1); });
+      stepFwdBtn.addEventListener('click', () => { pauseAuto(); renderTraceStep(currentStep + 1); });
+      traceSlider.addEventListener('input', (e) => { pauseAuto(); renderTraceStep(Number(e.target.value)); });
+
+      // Global keyboard shortcuts when hero is near viewport
+      document.addEventListener('keydown', (e) => {
+        if (['INPUT', 'TEXTAREA'].includes(document.activeElement.tagName)) return;
+        if (window.scrollY > 750) return;
+        if (e.key === 'ArrowLeft') { e.preventDefault(); pauseAuto(); renderTraceStep(currentStep - 1); }
+        if (e.key === 'ArrowRight') { e.preventDefault(); pauseAuto(); renderTraceStep(currentStep + 1); }
+        if (e.key === ' ') { e.preventDefault(); togglePlay(); }
+      });
+
+      // 4. CURSOR SPOTLIGHT ON BENTO CARDS
+      document.querySelectorAll('.bento-card').forEach(card => {
+        card.addEventListener('mousemove', (e) => {
+          const rect = card.getBoundingClientRect();
+          card.style.setProperty('--mx', (e.clientX - rect.left) + 'px');
+          card.style.setProperty('--my', (e.clientY - rect.top) + 'px');
+        });
+      });
+
+      // 5. INTERACTIVE DSA BAR SORTING PREVIEW
+      const dsaBars = Array.from(document.querySelectorAll('#dsaBars .dsa-bar'));
+      let sortCursor = 0;
+
+      function stepBubbleSwap() {
+        dsaBars.forEach(b => b.classList.remove('swapping'));
+        const i = sortCursor;
+        const j = i + 1;
+        dsaBars[i].classList.add('swapping');
+        dsaBars[j].classList.add('swapping');
+        const h1 = parseFloat(dsaBars[i].style.height);
+        const h2 = parseFloat(dsaBars[j].style.height);
+        if (h1 > h2) {
+          dsaBars[i].style.height = h2 + '%';
+          dsaBars[j].style.height = h1 + '%';
+        }
+        sortCursor = (sortCursor + 1) % (dsaBars.length - 1);
+      }
+
+      document.getElementById('dsaSwapBtn').addEventListener('click', stepBubbleSwap);
+      document.getElementById('dsaShuffleBtn').addEventListener('click', () => {
+        dsaBars.forEach(b => {
+          b.classList.remove('swapping');
+          b.style.height = (25 + Math.floor(Math.random() * 72)) + '%';
+        });
+        sortCursor = 0;
+      });
+
+      setInterval(stepBubbleSwap, 1600);
+
+      // 6. SMART STDIN LOOP
+      const stdinSamples = ['JSpiders JNTU', '42', 'Prem Shahane', '10 20 30 40'];
+      let sampleIdx = 0;
+      const stdinTyped = document.getElementById('stdinTyped');
+      setInterval(() => {
+        sampleIdx = (sampleIdx + 1) % stdinSamples.length;
+        stdinTyped.textContent = stdinSamples[sampleIdx];
+      }, 2400);
+
+      // 7. INTERACTIVE 16-DSA LAB SHOWCASE
+      const dsaModes = {
+        linkedlist: {
+          nodes: ['10', '20', '30', '40', 'null'],
+          sep: '→',
+          captions: [
+            'Pointer head at Node(10)',
+            'Advancing curr = curr.next → Node(20)',
+            'Advancing curr = curr.next → Node(30)',
+            'Advancing curr = curr.next → Node(40)',
+            'Reached tail.next == null (Traversal Complete)'
+          ]
+        },
+        bst: {
+          nodes: ['15', '25', '40', '50', '70'],
+          sep: '≺',
+          captions: [
+            'In-Order Leftmost Leaf: Node(15)',
+            'Parent Subtree Visit: Node(25)',
+            'Root Node Visit: Node(40)',
+            'Right Subtree Left: Node(50)',
+            'Rightmost Leaf: Node(70) — Sorted Output Ready'
+          ]
+        },
+        stack: {
+          nodes: ['main()', 'push(12)', 'push(48)', 'peek()=48', 'pop()'],
+          sep: '|',
+          captions: [
+            'Base frame main() pushed to Stack',
+            'Stack.push(12) · Top index = 1',
+            'Stack.push(48) · Top index = 2',
+            'Stack.peek() returns 48 in O(1)',
+            'Stack.pop() removes 48 · Top restored to 12'
+          ]
+        },
+        bfs: {
+          nodes: ['A', 'B', 'C', 'D', 'E'],
+          sep: '⇢',
+          captions: [
+            'Enqueue source vertex A (Level 0)',
+            'Dequeue A → Visit neighbor B (Level 1)',
+            'Visit neighbor C (Level 1)',
+            'Dequeue B → Visit neighbor D (Level 2)',
+            'Dequeue C → Visit neighbor E (BFS Queue Empty)'
+          ]
+        }
+      };
+
+      let activeDsaMode = 'linkedlist';
+      let dsaPointerIdx = 0;
+      const dsaNodesRow = document.getElementById('dsaNodesRow');
+      const dsaCaption = document.getElementById('dsaCaption');
+
+      function renderDsaStage() {
+        const cfg = dsaModes[activeDsaMode];
+        dsaNodesRow.innerHTML = cfg.nodes.map((val, idx) => {
+          const cls = idx === dsaPointerIdx ? 'dsa-node active-node' : (idx < dsaPointerIdx ? 'dsa-node visited-node' : 'dsa-node');
+          const arrow = idx < cfg.nodes.length - 1 ? `<span class="dsa-arrow">${cfg.sep}</span>` : '';
+          return `<div class="${cls}">${val}</div>${arrow}`;
+        }).join('');
+        dsaCaption.textContent = cfg.captions[dsaPointerIdx];
+      }
+
+      renderDsaStage();
+      setInterval(() => {
+        const len = dsaModes[activeDsaMode].nodes.length;
+        dsaPointerIdx = (dsaPointerIdx + 1) % len;
+        renderDsaStage();
+      }, 1500);
+
+      document.querySelectorAll('#dsaModeTabs .dsa-mode-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('#dsaModeTabs .dsa-mode-btn').forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          activeDsaMode = btn.dataset.mode;
+          dsaPointerIdx = 0;
+          renderDsaStage();
+        });
+      });
+
+      // 8. SIMULATE WI-FI DROP IN EXAM OUTBOX
+      const simDropBtn = document.getElementById('simDropBtn');
+      const nodeLocal = document.getElementById('nodeLocal');
+      const nodeOutbox = document.getElementById('nodeOutbox');
+      const nodeCloud = document.getElementById('nodeCloud');
+      let simulatingDrop = false;
+
+      simDropBtn.addEventListener('click', () => {
+        if (simulatingDrop) return;
+        simulatingDrop = true;
+        simDropBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Offline: Queuing...';
+        nodeLocal.textContent = 'Saved Locally ✓';
+        nodeOutbox.textContent = 'Queued (1)';
+        nodeCloud.style.color = 'var(--rose)';
+        nodeCloud.textContent = 'Offline';
+
+        setTimeout(() => {
+          simDropBtn.innerHTML = '<i class="fas fa-sync fa-spin"></i> Reconnected: Syncing...';
+          nodeOutbox.textContent = 'Flushing...';
+        }, 1400);
+
+        setTimeout(() => {
+          nodeLocal.textContent = 'Local Store';
+          nodeOutbox.textContent = 'Retry Outbox';
+          nodeCloud.style.color = 'var(--green)';
+          nodeCloud.textContent = 'Cloud Synced ✓';
+          simDropBtn.innerHTML = '<i class="fas fa-wifi"></i> Simulate Wi-Fi Drop';
+          simulatingDrop = false;
+        }, 2800);
+      });
+
+      // 9. BEFORE / AFTER DRAGGABLE SLIDER (FULL 0% TO 100% SWIPE WITH POINTER CAPTURE)
+      const compareWrapper = document.getElementById('compareWrapper');
+      const paneBefore = document.getElementById('paneBefore');
+      const compareDivider = document.getElementById('compareDivider');
+      let isDraggingSlider = false;
+
+      function setSliderPercent(pct) {
+        const clamped = Math.max(0, Math.min(100, pct));
+        paneBefore.style.transition = isDraggingSlider ? 'none' : 'clip-path 0.35s cubic-bezier(0.2, 0.9, 0.3, 1)';
+        compareDivider.style.transition = isDraggingSlider ? 'none' : 'left 0.35s cubic-bezier(0.2, 0.9, 0.3, 1)';
+        paneBefore.style.clipPath = `inset(0 ${100 - clamped}% 0 0)`;
+        compareDivider.style.left = clamped + '%';
+      }
+
+      function updateSliderFromClientX(clientX) {
+        const rect = compareWrapper.getBoundingClientRect();
+        const pct = ((clientX - rect.left) / rect.width) * 100;
+        setSliderPercent(pct);
+      }
+
+      compareWrapper.addEventListener('pointerdown', (e) => {
+        isDraggingSlider = true;
+        compareWrapper.setPointerCapture(e.pointerId);
+        updateSliderFromClientX(e.clientX);
+      });
+
+      compareWrapper.addEventListener('pointermove', (e) => {
+        if (!isDraggingSlider) return;
+        updateSliderFromClientX(e.clientX);
+      });
+
+      compareWrapper.addEventListener('pointerup', (e) => {
+        if (!isDraggingSlider) return;
+        isDraggingSlider = false;
+        compareWrapper.releasePointerCapture(e.pointerId);
+      });
+
+      compareWrapper.addEventListener('pointercancel', () => {
+        isDraggingSlider = false;
+      });
+
+      document.querySelectorAll('.preset-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          isDraggingSlider = false;
+          setSliderPercent(Number(btn.dataset.pct));
+        });
+      });
+
+      // 10. MAGNETIC DOWNLOAD DOCK
+      const dock = document.getElementById('magneticDock');
+      const dockItems = dock.querySelectorAll('.dock-item');
+      dock.addEventListener('mousemove', (e) => {
+        dockItems.forEach(item => {
+          const rect = item.getBoundingClientRect();
+          const centerX = rect.left + rect.width / 2;
+          const dist = Math.abs(e.clientX - centerX);
+          const scale = Math.max(1, 1.12 - dist / 450);
+          const lift = (scale - 1) * -45;
+          item.style.transform = `translateY(${lift}px) scale(${scale})`;
+        });
+      });
+      dock.addEventListener('mouseleave', () => {
+        dockItems.forEach(item => item.style.transform = '');
+      });
+
+      // 11. KINETIC BYTECODE SCRAMBLE + SCROLL REVEAL + STAT COUNTER
+      const glyphs = '01CAFEBABE{}[]();<>iload_1ireturn';
+      function scrambleText(el) {
+        const final = el.dataset.text;
+        if (!final || el.dataset.scrambled) return;
+        el.dataset.scrambled = '1';
+        let iter = 0;
+        const iv = setInterval(() => {
+          el.textContent = final.split('').map((ch, idx) => {
+            if (ch === ' ') return ' ';
+            if (idx < iter) return final[idx];
+            return glyphs[Math.floor(Math.random() * glyphs.length)];
+          }).join('');
+          iter += 1.2;
+          if (iter >= final.length) {
+            el.textContent = final;
+            clearInterval(iv);
+          }
+        }, 28);
+      }
+
       const observer = new IntersectionObserver((entries) => {
         entries.forEach(entry => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add('visible');
-            observer.unobserve(entry.target);
-          }
-        });
-      }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
-      revealEls.forEach(el => observer.observe(el));
+          if (!entry.isIntersecting) return;
+          entry.target.classList.add('visible');
 
-      // ===== DOWNLOAD BUTTON RIPPLE =====
-      document.querySelectorAll('.download-btn').forEach(btn => {
-        btn.addEventListener('click', (e) => {
-          const ripple = document.createElement('span');
-          ripple.style.position = 'absolute';
-          ripple.style.width = '100%';
-          ripple.style.height = '100%';
-          ripple.style.background = 'rgba(245, 130, 32, 0.25)';
-          ripple.style.borderRadius = '80px';
-          ripple.style.transform = 'scale(0)';
-          ripple.style.opacity = '1';
-          ripple.style.pointerEvents = 'none';
-          ripple.style.transition = 'transform 0.6s, opacity 0.6s';
-          btn.appendChild(ripple);
-          setTimeout(() => {
-            ripple.style.transform = 'scale(2.5)';
-            ripple.style.opacity = '0';
-          }, 10);
-          setTimeout(() => ripple.remove(), 600);
-        });
-      });
+          const scrambler = entry.target.querySelector('.scramble-title');
+          if (scrambler) scrambleText(scrambler);
 
-      // ===== DOCS TABS =====
+          entry.target.querySelectorAll('.num[data-target]').forEach(numEl => {
+            if (numEl.dataset.counted) return;
+            numEl.dataset.counted = '1';
+            const target = Number(numEl.dataset.target);
+            const suffix = numEl.dataset.suffix || '';
+            let cur = 0;
+            const inc = Math.max(1, Math.ceil(target / 45));
+            const t = setInterval(() => {
+              cur += inc;
+              if (cur >= target) {
+                cur = target;
+                clearInterval(t);
+              }
+              numEl.textContent = cur.toLocaleString() + suffix;
+            }, 25);
+          });
+        });
+      }, { threshold: 0.15 });
+
+      document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+      // 12. DOCS TABS
       const tabs = document.querySelectorAll('.docs-tab');
       const panes = document.querySelectorAll('.docs-pane');
       tabs.forEach(tab => {
         tab.addEventListener('click', () => {
-          const target = tab.getAttribute('data-tab');
           tabs.forEach(t => t.classList.remove('active'));
           tab.classList.add('active');
-          panes.forEach(p => {
-            p.classList.remove('active');
-            if (p.id === target) p.classList.add('active');
-          });
+          panes.forEach(p => p.classList.toggle('active', p.id === tab.dataset.tab));
         });
       });
-
-      // ===== TRACE STEP ROW ROTATION =====
-      const traceRows = document.querySelectorAll('.trace-step-row');
-      let currentRow = 0;
-      setInterval(() => {
-        traceRows.forEach(r => r.classList.remove('active'));
-        if (traceRows[currentRow]) traceRows[currentRow].classList.add('active');
-        currentRow = (currentRow + 1) % traceRows.length;
-      }, 2800);
-
-      // ===== CONSOLE LINE HIGHLIGHT =====
-      const consoleMock = document.querySelector('.console-mock');
-      if (consoleMock) {
-        setInterval(() => {
-          const lines = consoleMock.querySelectorAll('.output-line');
-          if (lines.length > 3) {
-            const last = lines[lines.length - 1];
-            last.style.transition = 'color 0.4s ease, text-shadow 0.4s ease';
-            last.style.color = '#9fe0b0';
-            last.style.textShadow = '0 0 10px rgba(155, 224, 176, 0.6)';
-            setTimeout(() => {
-              last.style.color = '';
-              last.style.textShadow = '';
-            }, 800);
-          }
-        }, 3500);
-      }
-
-      // ===== CONSOLE MOCK TEXT TYPING (first lines) =====
-      const consoleLines = document.querySelectorAll('.console-mock .output-line');
-      // Reset animation by re-adding
-      consoleLines.forEach((line, i) => {
-        line.style.animation = 'none';
-        void line.offsetWidth;
-        line.style.animation = `outputReveal 0.5s ease-out ${0.15 + i * 0.12}s forwards`;
-      });
-
-      // ===== FLOATING CARD PARALLAX ON MOUSE =====
-      const card = document.querySelector('.floating-card');
-      if (card) {
-        const heroVisual = document.querySelector('.hero-visual');
-        heroVisual.addEventListener('mousemove', (e) => {
-          const rect = heroVisual.getBoundingClientRect();
-          const x = (e.clientX - rect.left) / rect.width - 0.5;
-          const y = (e.clientY - rect.top) / rect.height - 0.5;
-          card.style.transform = `translateY(-6px) rotateX(${2 + y * 4}deg) rotateY(${2 + x * 4}deg)`;
-        });
-        heroVisual.addEventListener('mouseleave', () => {
-          card.style.transform = '';
-        });
-      }
-
-      // ===== JSpiders BANNER STAT COUNT-UP =====
-      const statNumbers = document.querySelectorAll('.JSpiders-stat .number');
-      const statObserver = new IntersectionObserver((entries) => {
-        entries.forEach(entry => {
-          if (entry.isIntersecting) {
-            const el = entry.target;
-            const text = el.textContent;
-            const hasPlus = text.includes('+');
-            const hasPercent = text.includes('%');
-            const numeric = parseInt(text.replace(/[^0-9]/g, ''));
-            if (!isNaN(numeric) && numeric > 0) {
-              let current = 0;
-              const step = Math.max(1, Math.floor(numeric / 40));
-              const timer = setInterval(() => {
-                current += step;
-                if (current >= numeric) {
-                  current = numeric;
-                  clearInterval(timer);
-                }
-                el.textContent = current + (hasPlus ? '+' : '') + (hasPercent ? '%' : '');
-              }, 30);
-            }
-            statObserver.unobserve(el);
-          }
-        });
-      }, { threshold: 0.5 });
-      statNumbers.forEach(el => statObserver.observe(el));
     });
   </script>
 </body>
