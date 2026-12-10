@@ -4,7 +4,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
-  <title>JTrace · Time-Travel Java Executor &amp; Exam Suite · JSpiders JNTU</title>
+  <title>JTrace · Java &amp; Python Time-Travel Tracer, AI Doubt Tutor &amp; Exam Suite · JSpiders JNTU</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link
@@ -264,7 +264,7 @@
       border: 1px solid rgba(79, 156, 255, 0.28);
       padding: 0.4rem 1rem;
       border-radius: 99px;
-      font-size: 0.82rem;
+      font-size: 0.8rem;
       font-weight: 600;
       color: #B4D4FF;
       margin-bottom: 1.4rem;
@@ -291,9 +291,9 @@
     }
 
     .hero h1 {
-      font-size: clamp(2.6rem, 5.2vw, 4.35rem);
+      font-size: clamp(2.5rem, 5vw, 4.2rem);
       font-weight: 900;
-      line-height: 1.04;
+      line-height: 1.05;
       letter-spacing: -0.035em;
       margin-bottom: 1.25rem;
     }
@@ -313,9 +313,9 @@
     }
 
     .hero-sub {
-      font-size: 1.08rem;
+      font-size: 1.06rem;
       color: var(--text-dim);
-      max-width: 530px;
+      max-width: 540px;
       margin-bottom: 2rem;
     }
 
@@ -397,6 +397,7 @@
       display: flex;
       align-items: center;
       gap: 0.5rem;
+      flex-wrap: wrap;
     }
 
     .kbd {
@@ -447,11 +448,31 @@
     .w-dot.y { background: #FBBF24; }
     .w-dot.g { background: #4ADE80; }
 
-    .dbg-file {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.78rem;
+    .lang-toggle {
+      display: inline-flex;
+      background: #0A101D;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.15rem;
+      margin-left: 0.4rem;
+    }
+
+    .lang-btn {
+      background: transparent;
+      border: none;
       color: var(--text-dim);
-      margin-left: 0.5rem;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: 0.22rem 0.55rem;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .lang-btn.active {
+      background: rgba(79, 156, 255, 0.22);
+      color: #fff;
     }
 
     .dbg-controls {
@@ -741,7 +762,7 @@
 
     .sec-sub {
       color: var(--text-dim);
-      max-width: 620px;
+      max-width: 640px;
       margin: 0 auto;
       font-size: 1rem;
     }
@@ -994,6 +1015,27 @@
       50% { border-color: transparent; }
     }
 
+    /* Micro-widget: Dual Runtime Badges */
+    .runtime-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.65rem;
+      margin-top: 1.2rem;
+    }
+
+    .rt-badge {
+      background: #070B13;
+      border: 1px solid var(--border-bright);
+      padding: 0.55rem 0.9rem;
+      border-radius: 12px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.78rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      color: #E2E8F0;
+    }
+
     /* ===== INTERACTIVE 16-DSA EXPLORER SECTION ===== */
     .dsa-showcase {
       margin: 5rem 0;
@@ -1111,7 +1153,7 @@
       color: var(--text-dim);
     }
 
-    /* ===== PROCTORED EXAM ENGINE SECTION ===== */
+    /* ===== PROCTORED EXAM & AI DOUBT ENGINE SECTION ===== */
     .exam-section {
       margin: 5rem 0;
     }
@@ -1185,6 +1227,68 @@
       background: #131D30;
       border: 1px solid var(--border);
       color: #CBD5E1;
+    }
+
+    /* Interactive AI Doubt Tutor Card */
+    .ai-tutor-box {
+      margin-top: 1.25rem;
+      background: #070B13;
+      border: 1px solid rgba(162, 116, 255, 0.32);
+      border-radius: 16px;
+      padding: 1.1rem;
+      font-size: 0.85rem;
+    }
+
+    .ai-wrong-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+      padding-bottom: 0.85rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .wrong-chip {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.76rem;
+      color: var(--rose);
+      background: rgba(251, 113, 133, 0.12);
+      border: 1px solid rgba(251, 113, 133, 0.3);
+      padding: 0.3rem 0.65rem;
+      border-radius: 8px;
+    }
+
+    .ai-ask-btn {
+      background: linear-gradient(135deg, #8B5CF6, #3B82F6);
+      border: none;
+      color: #fff;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 0.42rem 0.85rem;
+      border-radius: 8px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .ai-ask-btn:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 6px 18px -4px rgba(139, 92, 246, 0.65);
+    }
+
+    .ai-response-panel {
+      margin-top: 0.85rem;
+      color: #CBD5E1;
+      line-height: 1.55;
+      font-size: 0.84rem;
+    }
+
+    .ai-response-panel strong {
+      color: #C084FC;
     }
 
     /* ===== BEFORE / AFTER COMPARISON SLIDER ===== */
@@ -1679,7 +1783,7 @@
         <span class="sep">→</span>
         <a href="#dsa-lab" data-sec="dsa-lab">dsaLab()</a>
         <span class="sep">→</span>
-        <a href="#exams" data-sec="exams">exams()</a>
+        <a href="#exams" data-sec="exams">exams_ai()</a>
         <span class="sep">→</span>
         <a href="#compare" data-sec="compare">diff()</a>
         <span class="sep">→</span>
@@ -1696,18 +1800,18 @@
       <div class="hero-content">
         <div class="hero-badge">
           <span class="pulse-dot"></span>
-          <span>v3.0 · Java Executor, Visualizer &amp; Exam Suite · <strong style="color:var(--orange)">JSpiders JNTU</strong></span>
+          <span>v3.0 · Java &amp; Python Tracer · AI Tutor · <strong style="color:var(--orange)">JSpiders JNTU</strong></span>
         </div>
         <h1>
-          Run Java.<br>
+          Run Java &amp; Python.<br>
           <span class="gradient-text">Rewind every step.</span>
         </h1>
         <p class="hero-sub">
-          The all-in-one desktop platform for <strong>JSpiders JNTU</strong>—combining line-by-line Java time-travel tracing, 16 interactive DSA visualizers, and proctored Java &amp; SQL assessments.
+          The all-in-one desktop platform for <strong>JSpiders JNTU</strong>—combining line-by-line Java &amp; Python time-travel tracing, 16 interactive DSA visualizers, proctored exams, and an integrated AI doubt tutor for your wrong answers.
         </p>
         <div class="hero-actions">
           <a href="#download" class="btn-primary"><i class="fas fa-rocket"></i> Get JTrace Free</a>
-          <a href="#exams" class="btn-secondary"><i class="fas fa-shield-halved"></i> Explore Exam Suite</a>
+          <a href="#exams" class="btn-secondary"><i class="fas fa-wand-magic-sparkles"></i> Explore AI &amp; Exams</a>
         </div>
         <div class="hero-kbd-hint">
           <span>Interactive Trace Controls:</span>
@@ -1719,14 +1823,17 @@
         </div>
       </div>
 
-      <!-- Interactive Step-by-Step Debugger Widget -->
+      <!-- Interactive Step-by-Step Debugger Widget (Java + Python Switcher) -->
       <div class="debugger-window" id="debuggerWindow">
         <div class="dbg-toolbar">
           <div class="window-dots">
             <span class="w-dot r"></span>
             <span class="w-dot y"></span>
             <span class="w-dot g"></span>
-            <span class="dbg-file">RecursionDemo.java</span>
+            <div class="lang-toggle" id="dbgLangToggle">
+              <button class="lang-btn active" data-lang="java">RecursionDemo.java</button>
+              <button class="lang-btn" data-lang="python">recursion_demo.py</button>
+            </div>
           </div>
           <div class="dbg-controls">
             <button class="dbg-btn" id="stepBackBtn" title="Step Backward (Left Arrow)"><i class="fas fa-step-backward"></i></button>
@@ -1736,23 +1843,12 @@
         </div>
 
         <div class="dbg-body">
-          <div class="dbg-code" id="dbgCode">
-            <div class="c-line" data-line="1"><span class="c-num">1</span><span class="c-text"><span class="kw">public class</span> RecursionDemo {</span></div>
-            <div class="c-line" data-line="2"><span class="c-num">2</span><span class="c-text">  <span class="kw">static int</span> <span class="fn">fact</span>(<span class="kw">int</span> n) {</span></div>
-            <div class="c-line" data-line="3"><span class="c-num">3</span><span class="c-text">    <span class="kw">if</span> (n &lt;= <span class="num">1</span>) <span class="kw">return</span> <span class="num">1</span>;</span></div>
-            <div class="c-line" data-line="4"><span class="c-num">4</span><span class="c-text">    <span class="kw">return</span> n * <span class="fn">fact</span>(n - <span class="num">1</span>);</span></div>
-            <div class="c-line" data-line="5"><span class="c-num">5</span><span class="c-text">  }</span></div>
-            <div class="c-line" data-line="6"><span class="c-num">6</span><span class="c-text">  <span class="kw">public static void</span> <span class="fn">main</span>(String[] a) {</span></div>
-            <div class="c-line" data-line="7"><span class="c-num">7</span><span class="c-text">    <span class="kw">int</span> res = <span class="fn">fact</span>(<span class="num">3</span>);</span></div>
-            <div class="c-line" data-line="8"><span class="c-num">8</span><span class="c-text">    System.out.println(<span class="str">"Ans: "</span> + res);</span></div>
-            <div class="c-line" data-line="9"><span class="c-num">9</span><span class="c-text">  }</span></div>
-            <div class="c-line" data-line="10"><span class="c-num">10</span><span class="c-text">}</span></div>
-          </div>
+          <div class="dbg-code" id="dbgCode"></div>
 
           <div class="dbg-inspector">
             <div>
               <div class="insp-label">
-                <span>JVM Call Stack</span>
+                <span id="stackTitle">JVM Call Stack</span>
                 <span id="frameDepth">Depth: 1</span>
               </div>
               <div class="stack-frames" id="stackFrames"></div>
@@ -1781,7 +1877,7 @@
     <section class="jspiders-banner reveal">
       <div>
         <h2>Empowering developers at <span>JSpiders JNTU</span></h2>
-        <p>Built specifically to train, visualize, and assess thousands of Java &amp; SQL learners—combining instant local execution with campus-verified technical exams.</p>
+        <p>Built specifically to train, visualize, and assess thousands of Java, Python &amp; SQL learners—combining instant local execution with campus-verified exams and instant AI doubt explanations.</p>
       </div>
       <div class="stats-row">
         <div class="stat-box">
@@ -1793,8 +1889,8 @@
           <div class="lbl">DSA Visualizers</div>
         </div>
         <div class="stat-box">
-          <div class="num" data-target="100" data-suffix="%">0</div>
-          <div class="lbl">Offline Resilient</div>
+          <div class="num" data-target="2" data-suffix=" Langs">0</div>
+          <div class="lbl">Java + Python Trace</div>
         </div>
       </div>
     </section>
@@ -1804,19 +1900,19 @@
       <div class="sec-head">
         <span class="sec-kicker">// END-TO-END LEARNING LOOP</span>
         <h2 class="sec-title scramble-title" data-text="From first print statement to placement">From first print statement to placement</h2>
-        <p class="sec-sub">A cohesive workflow designed around how students actually learn core Java, DSA, and SQL.</p>
+        <p class="sec-sub">A cohesive workflow designed around how students actually learn core Java, Python, DSA, and SQL.</p>
       </div>
 
       <div class="workflow-grid">
         <div class="wf-card">
           <span class="wf-step-num">01 · CODE</span>
-          <h3>Instant System JDK Execution</h3>
-          <p>Automatically detects your installed System JDK 17+ to compile and run programs in under 200ms.</p>
+          <h3>Java &amp; Python Execution</h3>
+          <p>Automatically detects your System JDK 17+ and Python 3 runtime to compile and run programs locally in milliseconds.</p>
         </div>
         <div class="wf-card">
           <span class="wf-step-num">02 · REWIND</span>
           <h3>Time-Travel Frame Tracing</h3>
-          <p>Scrub backward through loops, recursion trees, and object mutations without cluttering code.</p>
+          <p>Scrub backward through loops, recursion trees, and variable mutations in both Java and Python.</p>
         </div>
         <div class="wf-card">
           <span class="wf-step-num">03 · VISUALIZE</span>
@@ -1824,9 +1920,9 @@
           <p>Watch pointers, nodes, and sorting swaps animate in real time as algorithms execute.</p>
         </div>
         <div class="wf-card">
-          <span class="wf-step-num">04 · PROVE</span>
-          <h3>Proctored Campus Exams</h3>
-          <p>Take geofenced Java &amp; SQL assessments with offline-resilient result syncing.</p>
+          <span class="wf-step-num">04 · PROVE &amp; LEARN</span>
+          <h3>Proctored Exams + AI Tutor</h3>
+          <p>Take campus-verified assessments and ask the built-in AI to explain every wrong answer step-by-step.</p>
         </div>
       </div>
     </section>
@@ -1834,23 +1930,23 @@
     <!-- Bento Grid Features -->
     <section id="features">
       <div class="sec-head reveal">
-        <span class="sec-kicker">// JVM TELEMETRY &amp; TOOLING</span>
-        <h2 class="sec-title scramble-title" data-text="Everything you need to master Java">Everything you need to master Java</h2>
+        <span class="sec-kicker">// MULTI-LANGUAGE TELEMETRY &amp; TOOLING</span>
+        <h2 class="sec-title scramble-title" data-text="Everything you need to master Java & Python">Everything you need to master Java &amp; Python</h2>
         <p class="sec-sub">Engineered for speed, clarity, and deep conceptual understanding from day one.</p>
       </div>
 
       <div class="bento-grid">
-        <!-- Card 1: Instant Compile -->
+        <!-- Card 1: Instant Compile & Run -->
         <div class="bento-card span-7 reveal">
           <div class="bento-icon"><i class="fas fa-bolt"></i></div>
-          <h3>Auto-Detected System JDK 17+</h3>
-          <p>Lightweight installer with zero bloat. JTrace automatically locates your machine's installed System JDK to compile and execute Java programs offline in milliseconds.</p>
+          <h3>Auto-Detected System JDK 17+ &amp; Python 3</h3>
+          <p>Lightweight installer with zero bloat. JTrace automatically locates your machine's installed System JDK and Python interpreter to execute and trace programs offline in milliseconds.</p>
           <div class="pipeline-box">
-            <span class="pipe-node">Main.java</span>
+            <span class="pipe-node">Main.java / app.py</span>
             <div class="pipe-beam"></div>
-            <span class="pipe-node" style="color:var(--accent)">System javac</span>
+            <span class="pipe-node" style="color:var(--accent)">JDK / Python 3</span>
             <div class="pipe-beam"></div>
-            <span class="pipe-node" style="color:var(--green)">0.18s Output</span>
+            <span class="pipe-node" style="color:var(--green)">0.18s Trace</span>
           </div>
         </div>
 
@@ -1880,8 +1976,8 @@
         <!-- Card 3: Smart Stdin -->
         <div class="bento-card span-5 reveal">
           <div class="bento-icon" style="color:var(--cyan)"><i class="fas fa-keyboard"></i></div>
-          <h3>Smart System.in Detection</h3>
-          <p>Automatically detects <code>Scanner</code> and <code>BufferedReader</code> calls and prompts cleanly for multi-line input.</p>
+          <h3>Smart Stdin &amp; Input Detection</h3>
+          <p>Automatically detects Java <code>Scanner</code> / <code>BufferedReader</code> and Python <code>input()</code> calls to prompt cleanly for multi-line input.</p>
           <div class="stdin-box">
             <div class="stdin-row">
               <span style="color:var(--accent)">stdin &gt;</span>
@@ -1890,25 +1986,29 @@
           </div>
         </div>
 
-        <!-- Card 4: Time-Travel State -->
+        <!-- Card 4: Dual-Language Time-Travel State -->
         <div class="bento-card span-7 reveal">
           <div class="bento-icon" style="color:var(--accent2)"><i class="fas fa-history"></i></div>
-          <h3>Bi-Directional Time-Travel Stepping</h3>
-          <p>Missed why a loop terminated early or a reference turned null? Scrub backward through every recorded state change, loop condition evaluation, and method return value.</p>
+          <h3>Java &amp; Python Bi-Directional Time-Travel</h3>
+          <p>Missed why a loop terminated early or a reference turned null/None? Scrub backward through every recorded JVM and Python frame, local variable mutation, and return value.</p>
+          <div class="runtime-pills">
+            <span class="rt-badge"><i class="fab fa-java" style="color:var(--orange)"></i> JVM Frame Tracer</span>
+            <span class="rt-badge"><i class="fab fa-python" style="color:var(--cyan)"></i> Python sys.settrace Engine</span>
+          </div>
         </div>
 
         <!-- Card 5: Auto-save -->
         <div class="bento-card span-6 reveal">
           <div class="bento-icon" style="color:var(--green)"><i class="fas fa-folder-open"></i></div>
           <h3>Debounced Auto-Save &amp; Workspace</h3>
-          <p>Every snippet you practice is automatically persisted locally with instant sidebar search and folder organization.</p>
+          <p>Every Java and Python snippet you practice is automatically persisted locally with instant sidebar search and folder organization.</p>
         </div>
 
         <!-- Card 6: Theme & Console -->
         <div class="bento-card span-6 reveal">
           <div class="bento-icon" style="color:var(--amber)"><i class="fas fa-terminal"></i></div>
           <h3>Rich Error-Highlighted Console</h3>
-          <p>Compiler diagnostics highlight exact offending line numbers with clean stack traces and instant one-click copy.</p>
+          <p>Compiler and runtime tracebacks highlight exact offending line numbers with clean stack traces and instant one-click copy.</p>
         </div>
       </div>
     </section>
@@ -1953,17 +2053,52 @@
       </div>
     </section>
 
-    <!-- Proctored Java & SQL Exam Engine Section -->
+    <!-- Proctored Exam & AI Doubt Tutor Section -->
     <section id="exams" class="exam-section">
       <div class="sec-head reveal">
-        <span class="sec-kicker">// PROCTORED ASSESSMENT ENGINE</span>
-        <h2 class="sec-title scramble-title" data-text="Campus-Verified Java & SQL Exams">Campus-Verified Java &amp; SQL Exams</h2>
-        <p class="sec-sub">Built for high-integrity technical evaluations at JSpiders JNTU—with geofencing, anti-cheating protection.</p>
+        <span class="sec-kicker">// PROCTORED EXAMS &amp; INTEGRATED AI TUTOR</span>
+        <h2 class="sec-title scramble-title" data-text="Campus-Verified Exams + AI Doubt Solver">Campus-Verified Exams + AI Doubt Solver</h2>
+        <p class="sec-sub">Built for high-integrity evaluations at JSpiders JNTU—now with post-exam AI explanations to clear every doubt on your wrong answers.</p>
       </div>
 
       <div class="bento-grid">
-        <!-- Exam Card 1: Geofencing & Anti-Cheating -->
+        <!-- Exam Card 1: Integrated AI Doubt Resolution for Wrong Answers -->
         <div class="bento-card span-7 reveal">
+          <div class="bento-icon" style="color:var(--accent2);border-color:rgba(162,116,255,0.35);background:rgba(162,116,255,0.14)">
+            <i class="fas fa-wand-magic-sparkles"></i>
+          </div>
+          <h3>AI Doubt Tutor for Wrong Answers</h3>
+          <p>Finished your test and missed a question? Click <strong>Ask AI</strong> on any incorrect MCQ or coding submission to get a personalized breakdown of why your chosen answer failed, the exact concept gap, and follow-up doubt chat.</p>
+
+          <div class="ai-tutor-box">
+            <div class="ai-wrong-row">
+              <span class="wrong-chip"><i class="fas fa-times-circle"></i> Your Answer: B (Compilation Error) · Q14</span>
+              <button class="ai-ask-btn" id="aiExplainBtn"><i class="fas fa-sparkles"></i> Ask AI Why I Missed This</button>
+            </div>
+            <div class="ai-response-panel" id="aiResponsePanel">
+              <strong>AI Mentor:</strong> In Java, widening primitive conversion from <code>int</code> to <code>long</code> happens implicitly without a cast, so it compiles cleanly and prints <code>100</code>. Click <em>Ask AI</em> to see a follow-up example!
+            </div>
+          </div>
+        </div>
+
+        <!-- Exam Card 2: Java, Python & SQL Modules -->
+        <div class="bento-card span-5 reveal">
+          <div class="bento-icon" style="color:var(--cyan);border-color:rgba(56,189,248,0.3);background:rgba(56,189,248,0.12)">
+            <i class="fas fa-database"></i>
+          </div>
+          <h3>Java, Python &amp; SQL Tracks</h3>
+          <p>Evaluate core Java OOP, Collections, Python logic, DSA coding challenges, and live SQL queries in one unified exam environment.</p>
+          <div class="exam-tags">
+            <span class="exam-tag">Core Java &amp; OOP</span>
+            <span class="exam-tag">Python Coding</span>
+            <span class="exam-tag">DSA Challenges</span>
+            <span class="exam-tag">SQL Queries</span>
+            <span class="exam-tag">AI Review</span>
+          </div>
+        </div>
+
+        <!-- Exam Card 3: Geofencing & Anti-Cheating -->
+        <div class="bento-card span-6 reveal">
           <div class="bento-icon" style="color:var(--rose);border-color:rgba(251,113,133,0.3);background:rgba(251,113,133,0.12)">
             <i class="fas fa-shield-halved"></i>
           </div>
@@ -1972,45 +2107,21 @@
           <div class="exam-telemetry-bar">
             <span class="exam-pill"><span class="radar-ring"></span> JNTU Geofence Verified</span>
             <span class="exam-pill amber"><i class="fas fa-lock"></i> Screen Guard Active</span>
-            <span style="color:var(--text-dim)">Randomized Pool · Timed</span>
           </div>
         </div>
 
-        <!-- Exam Card 2: Java + SQL Modules -->
-        <div class="bento-card span-5 reveal">
-          <div class="bento-icon" style="color:var(--cyan);border-color:rgba(56,189,248,0.3);background:rgba(56,189,248,0.12)">
-            <i class="fas fa-database"></i>
+        <!-- Exam Card 4: Interactive Offline-First Outbox Sync -->
+        <div class="bento-card span-6 reveal">
+          <div class="bento-icon" style="color:var(--green);border-color:rgba(74,222,128,0.3);background:rgba(74,222,128,0.12)">
+            <i class="fas fa-cloud-arrow-up"></i>
           </div>
-          <h3>Java &amp; SQL Assessment Tracks</h3>
-          <p>Evaluate core Java OOP, Collections, DSA coding challenges, and live SQL query execution in one unified exam environment.</p>
-          <div class="exam-tags">
-            <span class="exam-tag">Core Java &amp; OOP</span>
-            <span class="exam-tag">DSA Coding</span>
-            <span class="exam-tag">SQL Queries</span>
-            <span class="exam-tag">MCQs</span>
-          </div>
-        </div>
-
-        <!-- Exam Card 3: Interactive Offline-First Outbox Sync -->
-        <div class="bento-card span-12 reveal">
-          <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1.5rem;">
-            <div style="max-width:600px;">
-              <div class="bento-icon" style="color:var(--green);border-color:rgba(74,222,128,0.3);background:rgba(74,222,128,0.12)">
-                <i class="fas fa-cloud-arrow-up"></i>
-              </div>
-              <h3>Offline-First Submission Outbox</h3>
-              <p>Network drop mid-exam? Answers are saved immediately to encrypted local storage and automatically synced via a background retry queue the instant connectivity returns.</p>
-              <button class="mini-action-btn" id="simDropBtn" style="margin-top:0.85rem;">
-                <i class="fas fa-wifi"></i> Simulate Wi-Fi Drop
-              </button>
-            </div>
-            <div class="pipeline-box" id="outboxPipeline" style="min-width:300px;flex:1;max-width:480px;margin-top:0;">
-              <span class="pipe-node" id="nodeLocal" style="color:var(--amber)">Local Store</span>
-              <div class="pipe-beam"></div>
-              <span class="pipe-node" id="nodeOutbox" style="color:var(--accent)">Retry Outbox</span>
-              <div class="pipe-beam"></div>
-              <span class="pipe-node" id="nodeCloud" style="color:var(--green)">Cloud Synced</span>
-            </div>
+          <h3>Offline-First Submission Outbox</h3>
+          <p>Network drop mid-exam? Answers are saved immediately to encrypted local storage and automatically synced via a background retry queue once reconnected.</p>
+          <div style="margin-top:0.85rem;display:flex;align-items:center;justify-content:space-between;gap:0.75rem;flex-wrap:wrap;">
+            <button class="mini-action-btn" id="simDropBtn">
+              <i class="fas fa-wifi"></i> Simulate Wi-Fi Drop
+            </button>
+            <span id="outboxStatusText" style="font-family:'JetBrains Mono',monospace;font-size:0.74rem;color:var(--green);">Status: Cloud Synced ✓</span>
           </div>
         </div>
       </div>
@@ -2019,13 +2130,13 @@
     <!-- Before / After Comparison Slider -->
     <section id="compare" class="compare-section reveal">
       <div class="sec-head">
-        <span class="sec-kicker">// STOP PRINTLN DEBUGGING</span>
+        <span class="sec-kicker">// STOP PRINTLN &amp; PRINT() DEBUGGING</span>
         <h2 class="sec-title scramble-title" data-text="See the difference in clarity">See the difference in clarity</h2>
         <p class="sec-sub">Drag anywhere across the card—or use the quick buttons—to compare console print clutter against JTrace’s visual frame inspector.</p>
       </div>
 
       <div class="compare-controls">
-        <button class="preset-btn" data-pct="100">Show 100% Println Chaos</button>
+        <button class="preset-btn" data-pct="100">Show 100% Print Chaos</button>
         <button class="preset-btn" data-pct="50">50 / 50 Split</button>
         <button class="preset-btn" data-pct="0">Show 100% JTrace Inspector</button>
       </div>
@@ -2033,7 +2144,7 @@
       <div class="compare-wrapper" id="compareWrapper">
         <!-- AFTER (Right / Base Layer) -->
         <div class="compare-pane pane-after">
-          <span class="pane-badge"><i class="fas fa-sparkles"></i> WITH JTRACE INSPECTOR</span>
+          <span class="pane-badge"><i class="fas fa-sparkles"></i> WITH JTRACE INSPECTOR (JAVA &amp; PYTHON)</span>
           <div class="compare-after-grid">
             <div class="compare-code">
               <span class="kw">for</span> (<span class="kw">int</span> i = <span class="num">0</span>; i &lt; arr.length; i++) {<br>
@@ -2070,36 +2181,36 @@
     <section class="marquee-section reveal">
       <div class="marquee-track">
         <div class="quote-card">
-          <p>"Scrubbing backward through recursive calls finally made backtracking and merge sort click for me in one lab session."</p>
-          <div class="quote-author"><span>Java Full-Stack Batch</span><span>JSpiders JNTU</span></div>
+          <p>"Scrubbing backward through recursive calls in both Java and Python finally made backtracking click in one lab session."</p>
+          <div class="quote-author"><span>Java &amp; Python Batch</span><span>JSpiders JNTU</span></div>
         </div>
         <div class="quote-card">
-          <p>"Lightweight installer—JTrace detected my System JDK automatically and ran my first OOP assignment in seconds."</p>
-          <div class="quote-author"><span>Core Java Learner</span><span>JSpiders JNTU</span></div>
-        </div>
-        <div class="quote-card">
-          <p>"Even when lab Wi-Fi flickered during our SQL &amp; Java mock test, the offline outbox synced my answers automatically."</p>
+          <p>"Whenever I miss an MCQ in our mock test, the built-in AI explains my exact mistake right inside the review screen."</p>
           <div class="quote-author"><span>Weekend Assessment Batch</span><span>JSpiders JNTU</span></div>
         </div>
         <div class="quote-card">
-          <p>"The 16 DSA visualizers bridge the exact gap between dry-running on paper and writing clean Java Collections code."</p>
+          <p>"Lightweight installer—JTrace detected my System JDK and Python runtime automatically and ran my code in seconds."</p>
+          <div class="quote-author"><span>Core Java Learner</span><span>JSpiders JNTU</span></div>
+        </div>
+        <div class="quote-card">
+          <p>"The 16 DSA visualizers bridge the exact gap between dry-running on paper and writing clean Collections code."</p>
           <div class="quote-author"><span>DSA &amp; Placement Track</span><span>JSpiders JNTU</span></div>
         </div>
         <!-- Duplicated set for seamless infinite loop -->
         <div class="quote-card">
-          <p>"Scrubbing backward through recursive calls finally made backtracking and merge sort click for me in one lab session."</p>
-          <div class="quote-author"><span>Java Full-Stack Batch</span><span>JSpiders JNTU</span></div>
+          <p>"Scrubbing backward through recursive calls in both Java and Python finally made backtracking click in one lab session."</p>
+          <div class="quote-author"><span>Java &amp; Python Batch</span><span>JSpiders JNTU</span></div>
         </div>
         <div class="quote-card">
-          <p>"Lightweight installer—JTrace detected my System JDK automatically and ran my first OOP assignment in seconds."</p>
-          <div class="quote-author"><span>Core Java Learner</span><span>JSpiders JNTU</span></div>
-        </div>
-        <div class="quote-card">
-          <p>"Even when lab Wi-Fi flickered during our SQL &amp; Java mock test, the offline outbox synced my answers automatically."</p>
+          <p>"Whenever I miss an MCQ in our mock test, the built-in AI explains my exact mistake right inside the review screen."</p>
           <div class="quote-author"><span>Weekend Assessment Batch</span><span>JSpiders JNTU</span></div>
         </div>
         <div class="quote-card">
-          <p>"The 16 DSA visualizers bridge the exact gap between dry-running on paper and writing clean Java Collections code."</p>
+          <p>"Lightweight installer—JTrace detected my System JDK and Python runtime automatically and ran my code in seconds."</p>
+          <div class="quote-author"><span>Core Java Learner</span><span>JSpiders JNTU</span></div>
+        </div>
+        <div class="quote-card">
+          <p>"The 16 DSA visualizers bridge the exact gap between dry-running on paper and writing clean Collections code."</p>
           <div class="quote-author"><span>DSA &amp; Placement Track</span><span>JSpiders JNTU</span></div>
         </div>
       </div>
@@ -2115,8 +2226,8 @@
 
       <div class="docs-tabs">
         <button class="docs-tab active" data-tab="quickstart">Quick Start</button>
-        <button class="docs-tab" data-tab="tracing">Tracing Engine</button>
-        <button class="docs-tab" data-tab="examguide">Exam Mode</button>
+        <button class="docs-tab" data-tab="tracing">Java &amp; Python Tracing</button>
+        <button class="docs-tab" data-tab="examguide">Exam Mode &amp; AI Tutor</button>
         <button class="docs-tab" data-tab="shortcuts">Shortcuts</button>
         <button class="docs-tab" data-tab="faq">FAQ</button>
       </div>
@@ -2124,39 +2235,42 @@
       <div class="docs-content">
         <div class="docs-pane active" id="quickstart">
           <h3><i class="fas fa-rocket" style="color:var(--accent);margin-right:8px;"></i> Quick Start</h3>
-          <p>Ensure JDK 17+ is installed on your machine, download JTrace for your OS, and execute your first Java class immediately.</p>
-          <pre><code>public class Main {
+          <p>Ensure JDK 17+ (and Python 3.8+ for Python tracing) is installed on your machine, download JTrace for your OS, and execute your first class or script immediately.</p>
+          <pre><code>// Java (Main.java)
+public class Main {
     public static void main(String[] args) {
         System.out.println("Hello from JTrace!");
     }
-}</code></pre>
+}
+
+# Python (main.py)
+print("Hello from JTrace Python Tracer!")</code></pre>
           <div class="docs-note">
-            <i class="fas fa-info-circle"></i> <strong>Default package only:</strong> Keep classes in the default package (omit <code>package ...;</code> declarations at the top of your file).
+            <i class="fas fa-info-circle"></i> <strong>Java Default Package:</strong> Keep Java classes in the default package (omit <code>package ...;</code> declarations at the top of your file).
           </div>
         </div>
 
         <div class="docs-pane" id="tracing">
-          <h3><i class="fas fa-shoe-prints" style="color:var(--accent);margin-right:8px;"></i> Using the Time-Travel Tracer</h3>
-          <p>Click <strong>Trace Step-by-Step</strong> to instrument and execute your program. Use the scrub bar or arrow keys to move forward and backward through execution frames.</p>
+          <h3><i class="fas fa-shoe-prints" style="color:var(--accent);margin-right:8px;"></i> Java &amp; Python Time-Travel Tracer</h3>
+          <p>Select either <strong>Java</strong> or <strong>Python</strong> in the editor and click <strong>Trace Step-by-Step</strong>. Use the scrub bar or arrow keys to move forward and backward through execution frames.</p>
           <h4>Three-Panel Workspace</h4>
-          <p>• <strong>Code Panel:</strong> Highlights active lines and loop conditions.<br>
+          <p>• <strong>Code Panel:</strong> Highlights active lines, loops, and recursive calls in both languages.<br>
 • <strong>Console Replay:</strong> Shows exact stdout accumulated up to the selected step.<br>
-• <strong>Frames Panel:</strong> Displays active stack frames, local variables, and resolved method return values.</p>
+• <strong>Frames Panel:</strong> Displays active JVM or Python call frames, local variables, and resolved return values.</p>
         </div>
 
         <div class="docs-pane" id="examguide">
-          <h3><i class="fas fa-shield-halved" style="color:var(--orange);margin-right:8px;"></i> Taking Campus Exams</h3>
-          <p>Switch to the <strong>Exams</strong> tab inside JTrace to view scheduled Java and SQL assessments for your JSpiders JNTU batch.</p>
-          <h4>Before You Start</h4>
-          <p>• Ensure location services are enabled so JTrace can verify your JSpiders JNTU campus geofence.<br>
-• Close external screen-recording or overlay tools before entering the proctored exam window.<br>
-• If internet connectivity fluctuates during submission, keep JTrace open—the built-in outbox automatically retries and confirms upload once reconnected.</p>
+          <h3><i class="fas fa-shield-halved" style="color:var(--orange);margin-right:8px;"></i> Campus Exams &amp; AI Doubt Resolution</h3>
+          <p>Switch to the <strong>Exams</strong> tab inside JTrace to view scheduled Java, Python, and SQL assessments for your JSpiders JNTU batch.</p>
+          <h4>Post-Exam AI Doubt Assistant</h4>
+          <p>• Once your exam is submitted, open your result scorecard to inspect every question.<br>
+• On any wrong answer, click <strong>Ask AI</strong> to get an instant explanation of why your choice was incorrect, step-by-step logic, and interactive follow-up Q&amp;A to clear your doubts completely.</p>
         </div>
 
         <div class="docs-pane" id="shortcuts">
           <h3><i class="fas fa-keyboard" style="color:var(--accent);margin-right:8px;"></i> Keyboard Shortcuts</h3>
           <pre><code>Ctrl / Cmd + S              Save program
-Ctrl / Cmd + Enter          Run in Console
+Ctrl / Cmd + Enter          Run in Console (Java / Python)
 Ctrl / Cmd + Shift + Enter  Trace Step-by-Step
 Left / Right Arrow          Previous / Next trace step
 Space                       Play / Pause auto-trace</code></pre>
@@ -2164,22 +2278,22 @@ Space                       Play / Pause auto-trace</code></pre>
 
         <div class="docs-pane" id="faq">
           <h3><i class="fas fa-question-circle" style="color:var(--accent);margin-right:8px;"></i> Frequently Asked Questions</h3>
-          <h4>What JDK version do I need installed?</h4>
-          <p>JTrace uses your local System JDK (JDK 17 or higher). Make sure <code>javac</code> and <code>java</code> are available on your system PATH or <code>JAVA_HOME</code>.</p>
-          <h4>What happens if Wi-Fi disconnects during an exam?</h4>
-          <p>Your responses are persisted locally right away and queued in the submission outbox, syncing automatically as soon as your connection recovers.</p>
+          <h4>Which runtimes are supported?</h4>
+          <p>JTrace auto-detects your local System JDK (JDK 17+) for Java and Python 3.8+ for Python execution and line-by-line tracing.</p>
+          <h4>How does the AI doubt feature work after exams?</h4>
+          <p>In your exam review screen, every incorrect answer includes an integrated AI tutor button that analyzes the question, your submitted answer, and the expected output so you can ask follow-up doubts right away.</p>
         </div>
       </div>
     </section>
 
     <!-- Magnetic Download Dock -->
     <section class="download-section reveal" id="download">
-      <h2>Ready to trace your Java code?</h2>
-      <p>Lightweight, fast, and powered by your System JDK 17+ — crafted for <strong>JSpiders JNTU</strong>.</p>
+      <h2>Ready to trace Java &amp; Python?</h2>
+      <p>Lightweight, fast, and powered by your System JDK 17+ &amp; Python 3 — crafted for <strong>JSpiders JNTU</strong>.</p>
 
       <div class="magnetic-dock" id="magneticDock">
         <a class="dock-item"
-          href="https://www.dropbox.com/scl/fi/4ncy79l23a7bn612cr17j/JTrace-Installer.dmg?rlkey=th1qprks9bw8g3uyjxqb29rid&st=fgydnvai&dl=1"
+          href="https://www.dropbox.com/scl/fi/0et7ly4cdmjmh8j5hfjmj/JTrace-Installer.dmg?rlkey=yh6ijt438qqj75a0hv3tszfra&st=vx4b76cc&dl=1"
           download="JTrace-Installer.dmg">
           <i class="fab fa-apple"></i>
           <div class="dock-meta">
@@ -2189,7 +2303,7 @@ Space                       Play / Pause auto-trace</code></pre>
         </a>
 
         <a class="dock-item"
-          href="https://www.dropbox.com/scl/fi/6f4ivwe3zlgqszjbwxp77/JTrace-Setup-v1.0.0.exe?rlkey=ad5av4cvvp7m6nk5juj6fn30y&st=psegow9o&dl=1"
+          href="https://www.dropbox.com/scl/fi/w2j2a7e3gbcrcegps2qvi/JTrace-Setup.exe?rlkey=zvx3z9xtl6zcj6rvms9es1yo6&st=rjia0jm9&dl=1"
           download="JTrace-Setup-v1.0.0.exe">
           <i class="fab fa-windows"></i>
           <div class="dock-meta">
@@ -2200,7 +2314,7 @@ Space                       Play / Pause auto-trace</code></pre>
       </div>
 
       <div class="download-cert">
-        <i class="fas fa-shield-alt"></i> Requires System JDK 17+ · Proctored Exam Ready · <span>JSpiders JNTU</span> Certified
+        <i class="fas fa-shield-alt"></i> Java &amp; Python Tracing · Integrated AI Doubt Tutor · <span>JSpiders JNTU</span> Certified
       </div>
     </section>
 
@@ -2209,7 +2323,7 @@ Space                       Play / Pause auto-trace</code></pre>
       <div>© 2026 JTrace · Engineered by <strong>Prem Shahane</strong></div>
       <div style="display:flex;gap:1.5rem;">
         <span><i class="fas fa-graduation-cap"></i> JSpiders JNTU</span>
-        <span><i class="fas fa-code"></i> System JDK 17+</span>
+        <span><i class="fas fa-code"></i> Java 17+ &amp; Python 3</span>
       </div>
     </footer>
   </div>
@@ -2255,7 +2369,7 @@ Space                       Play / Pause auto-trace</code></pre>
         });
       });
 
-      // 3. INTERACTIVE TIME-TRAVEL HERO DEBUGGER + 3D TILT + KEYBOARD SHORTCUTS
+      // 3. INTERACTIVE TIME-TRAVEL HERO DEBUGGER (JAVA + PYTHON) + 3D TILT + KEYBOARD SHORTCUTS
       const debuggerWindow = document.getElementById('debuggerWindow');
       debuggerWindow.addEventListener('mousemove', (e) => {
         const rect = debuggerWindow.getBoundingClientRect();
@@ -2267,22 +2381,68 @@ Space                       Play / Pause auto-trace</code></pre>
         debuggerWindow.style.transform = '';
       });
 
-      const traceSteps = [
-        { line: 6, status: 'Enter main(String[] a)', watch: ['args = String[0]'], frames: [{ fn: 'main()', vars: 'a = []' }] },
-        { line: 7, status: 'Call fact(3)', watch: ['n = 3', 'res = uninitialized'], frames: [{ fn: 'main()', vars: '' }, { fn: 'fact(n=3)', vars: 'n = 3' }] },
-        { line: 3, status: 'Check n <= 1 (3 <= 1 → false)', watch: ['n = 3', 'cond = false'], frames: [{ fn: 'main()', vars: '' }, { fn: 'fact(n=3)', vars: 'n = 3' }] },
-        { line: 4, status: 'Recurse → fact(2)', watch: ['n = 2', 'pending = 3 * fact(2)'], frames: [{ fn: 'main()', vars: '' }, { fn: 'fact(n=3)', vars: 'n = 3' }, { fn: 'fact(n=2)', vars: 'n = 2' }] },
-        { line: 4, status: 'Recurse → fact(1)', watch: ['n = 1', 'pending = 2 * fact(1)'], frames: [{ fn: 'main()', vars: '' }, { fn: 'fact(n=3)', vars: 'n = 3' }, { fn: 'fact(n=2)', vars: 'n = 2' }, { fn: 'fact(n=1)', vars: 'n = 1' }] },
-        { line: 3, status: 'Base case hit! return 1', watch: ['n = 1', 'retVal = 1'], frames: [{ fn: 'main()', vars: '' }, { fn: 'fact(n=3)', vars: 'n = 3' }, { fn: 'fact(n=2)', vars: 'n = 2' }, { fn: 'fact(n=1)', vars: 'n = 1', ret: '→ 1' }] },
-        { line: 4, status: 'fact(2) resolves 2 * 1 = 2', watch: ['n = 2', 'retVal = 2'], frames: [{ fn: 'main()', vars: '' }, { fn: 'fact(n=3)', vars: 'n = 3' }, { fn: 'fact(n=2)', vars: 'n = 2', ret: '→ 2' }] },
-        { line: 4, status: 'fact(3) resolves 3 * 2 = 6', watch: ['n = 3', 'retVal = 6'], frames: [{ fn: 'main()', vars: '' }, { fn: 'fact(n=3)', vars: 'n = 3', ret: '→ 6' }] },
-        { line: 7, status: 'Assign res = 6 in main()', watch: ['res = 6'], frames: [{ fn: 'main()', vars: 'res = 6' }] },
-        { line: 8, status: 'stdout: "Ans: 6" (Exit 0)', watch: ['res = 6', 'exitCode = 0'], frames: [{ fn: 'main()', vars: 'res = 6', ret: 'void' }] }
-      ];
+      const traceConfigs = {
+        java: {
+          stackTitle: 'JVM Call Stack',
+          code: [
+            '<span class="kw">public class</span> RecursionDemo {',
+            '  <span class="kw">static int</span> <span class="fn">fact</span>(<span class="kw">int</span> n) {',
+            '    <span class="kw">if</span> (n &lt;= <span class="num">1</span>) <span class="kw">return</span> <span class="num">1</span>;',
+            '    <span class="kw">return</span> n * <span class="fn">fact</span>(n - <span class="num">1</span>);',
+            '  }',
+            '  <span class="kw">public static void</span> <span class="fn">main</span>(String[] a) {',
+            '    <span class="kw">int</span> res = <span class="fn">fact</span>(<span class="num">3</span>);',
+            '    System.out.println(<span class="str">"Ans: "</span> + res);',
+            '  }',
+            '}'
+          ],
+          steps: [
+            { line: 6, status: 'Enter main(String[] a)', watch: ['args = String[0]'], frames: [{ fn: 'main()', vars: 'a = []' }] },
+            { line: 7, status: 'Call fact(3)', watch: ['n = 3', 'res = uninitialized'], frames: [{ fn: 'main()', vars: '' }, { fn: 'fact(n=3)', vars: 'n = 3' }] },
+            { line: 3, status: 'Check n <= 1 (3 <= 1 → false)', watch: ['n = 3', 'cond = false'], frames: [{ fn: 'main()', vars: '' }, { fn: 'fact(n=3)', vars: 'n = 3' }] },
+            { line: 4, status: 'Recurse → fact(2)', watch: ['n = 2', 'pending = 3 * fact(2)'], frames: [{ fn: 'main()', vars: '' }, { fn: 'fact(n=3)', vars: 'n = 3' }, { fn: 'fact(n=2)', vars: 'n = 2' }] },
+            { line: 4, status: 'Recurse → fact(1)', watch: ['n = 1', 'pending = 2 * fact(1)'], frames: [{ fn: 'main()', vars: '' }, { fn: 'fact(n=3)', vars: 'n = 3' }, { fn: 'fact(n=2)', vars: 'n = 2' }, { fn: 'fact(n=1)', vars: 'n = 1' }] },
+            { line: 3, status: 'Base case hit! return 1', watch: ['n = 1', 'retVal = 1'], frames: [{ fn: 'main()', vars: '' }, { fn: 'fact(n=3)', vars: 'n = 3' }, { fn: 'fact(n=2)', vars: 'n = 2' }, { fn: 'fact(n=1)', vars: 'n = 1', ret: '→ 1' }] },
+            { line: 4, status: 'fact(2) resolves 2 * 1 = 2', watch: ['n = 2', 'retVal = 2'], frames: [{ fn: 'main()', vars: '' }, { fn: 'fact(n=3)', vars: 'n = 3' }, { fn: 'fact(n=2)', vars: 'n = 2', ret: '→ 2' }] },
+            { line: 4, status: 'fact(3) resolves 3 * 2 = 6', watch: ['n = 3', 'retVal = 6'], frames: [{ fn: 'main()', vars: '' }, { fn: 'fact(n=3)', vars: 'n = 3', ret: '→ 6' }] },
+            { line: 7, status: 'Assign res = 6 in main()', watch: ['res = 6'], frames: [{ fn: 'main()', vars: 'res = 6' }] },
+            { line: 8, status: 'stdout: "Ans: 6" (Exit 0)', watch: ['res = 6', 'exitCode = 0'], frames: [{ fn: 'main()', vars: 'res = 6', ret: 'void' }] }
+          ]
+        },
+        python: {
+          stackTitle: 'Python Frame Stack',
+          code: [
+            '<span class="kw">def</span> <span class="fn">fact</span>(n):',
+            '    <span class="kw">if</span> n &lt;= <span class="num">1</span>:',
+            '        <span class="kw">return</span> <span class="num">1</span>',
+            '    <span class="kw">return</span> n * <span class="fn">fact</span>(n - <span class="num">1</span>)',
+            '',
+            '<span class="kw">def</span> <span class="fn">main</span>():',
+            '    res = <span class="fn">fact</span>(<span class="num">3</span>)',
+            '    <span class="fn">print</span>(<span class="str">f"Ans: {res}"</span>)',
+            '',
+            '<span class="fn">main</span>()'
+          ],
+          steps: [
+            { line: 10, status: 'Module invokes main()', watch: ['__name__ = "__main__"'], frames: [{ fn: '<module>', vars: '' }] },
+            { line: 7, status: 'Call fact(3)', watch: ['n = 3'], frames: [{ fn: 'main()', vars: '' }, { fn: 'fact(n=3)', vars: 'n = 3' }] },
+            { line: 2, status: 'Evaluate n <= 1 → False', watch: ['n = 3', 'cond = False'], frames: [{ fn: 'main()', vars: '' }, { fn: 'fact(n=3)', vars: 'n = 3' }] },
+            { line: 4, status: 'Recurse → fact(2)', watch: ['n = 2', 'expr = 3 * fact(2)'], frames: [{ fn: 'main()', vars: '' }, { fn: 'fact(n=3)', vars: 'n = 3' }, { fn: 'fact(n=2)', vars: 'n = 2' }] },
+            { line: 4, status: 'Recurse → fact(1)', watch: ['n = 1', 'expr = 2 * fact(1)'], frames: [{ fn: 'main()', vars: '' }, { fn: 'fact(n=3)', vars: 'n = 3' }, { fn: 'fact(n=2)', vars: 'n = 2' }, { fn: 'fact(n=1)', vars: 'n = 1' }] },
+            { line: 3, status: 'Base case! return 1', watch: ['n = 1', 'return = 1'], frames: [{ fn: 'main()', vars: '' }, { fn: 'fact(n=3)', vars: 'n = 3' }, { fn: 'fact(n=2)', vars: 'n = 2' }, { fn: 'fact(n=1)', vars: 'n = 1', ret: '→ 1' }] },
+            { line: 4, status: 'fact(2) returns 2 * 1 = 2', watch: ['n = 2', 'return = 2'], frames: [{ fn: 'main()', vars: '' }, { fn: 'fact(n=3)', vars: 'n = 3' }, { fn: 'fact(n=2)', vars: 'n = 2', ret: '→ 2' }] },
+            { line: 4, status: 'fact(3) returns 3 * 2 = 6', watch: ['n = 3', 'return = 6'], frames: [{ fn: 'main()', vars: '' }, { fn: 'fact(n=3)', vars: 'n = 3', ret: '→ 6' }] },
+            { line: 7, status: 'Bind res = 6 in main()', watch: ['res = 6'], frames: [{ fn: 'main()', vars: 'res = 6' }] },
+            { line: 8, status: 'stdout: "Ans: 6" (Exit 0)', watch: ['res = 6'], frames: [{ fn: 'main()', vars: 'res = 6', ret: 'None' }] }
+          ]
+        }
+      };
 
+      let activeLang = 'java';
       let currentStep = 0;
       let isPlaying = true;
-      const codeLines = document.querySelectorAll('#dbgCode .c-line');
+      const dbgCodeEl = document.getElementById('dbgCode');
+      const stackTitleEl = document.getElementById('stackTitle');
       const stackFramesEl = document.getElementById('stackFrames');
       const heapWatchEl = document.getElementById('heapWatch');
       const dbgStatusEl = document.getElementById('dbgStatus');
@@ -2293,11 +2453,23 @@ Space                       Play / Pause auto-trace</code></pre>
       const stepFwdBtn = document.getElementById('stepFwdBtn');
       const playPauseBtn = document.getElementById('playPauseBtn');
 
-      function renderTraceStep(idx) {
-        currentStep = Math.max(0, Math.min(traceSteps.length - 1, idx));
-        const data = traceSteps[currentStep];
+      function renderCodeLines() {
+        const cfg = traceConfigs[activeLang];
+        stackTitleEl.textContent = cfg.stackTitle;
+        dbgCodeEl.innerHTML = cfg.code.map((html, i) => `
+          <div class="c-line" data-line="${i + 1}">
+            <span class="c-num">${i + 1}</span>
+            <span class="c-text">${html}</span>
+          </div>
+        `).join('');
+      }
 
-        codeLines.forEach(el => {
+      function renderTraceStep(idx) {
+        const steps = traceConfigs[activeLang].steps;
+        currentStep = Math.max(0, Math.min(steps.length - 1, idx));
+        const data = steps[currentStep];
+
+        dbgCodeEl.querySelectorAll('.c-line').forEach(el => {
           el.classList.toggle('active-line', Number(el.dataset.line) === data.line);
         });
 
@@ -2317,16 +2489,28 @@ Space                       Play / Pause auto-trace</code></pre>
         frameDepthEl.textContent = `Depth: ${data.frames.length}`;
         dbgStatusEl.textContent = data.status;
         traceSlider.value = currentStep;
-        stepCounter.textContent = `Step ${currentStep + 1} / ${traceSteps.length}`;
+        stepCounter.textContent = `Step ${currentStep + 1} / ${steps.length}`;
         stepBackBtn.disabled = currentStep === 0;
-        stepFwdBtn.disabled = currentStep === traceSteps.length - 1;
+        stepFwdBtn.disabled = currentStep === steps.length - 1;
       }
 
+      renderCodeLines();
       renderTraceStep(0);
+
+      document.querySelectorAll('#dbgLangToggle .lang-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('#dbgLangToggle .lang-btn').forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          activeLang = btn.dataset.lang;
+          renderCodeLines();
+          renderTraceStep(0);
+        });
+      });
 
       setInterval(() => {
         if (isPlaying) {
-          renderTraceStep((currentStep + 1) % traceSteps.length);
+          const len = traceConfigs[activeLang].steps.length;
+          renderTraceStep((currentStep + 1) % len);
         }
       }, 1700);
 
@@ -2484,38 +2668,46 @@ Space                       Play / Pause auto-trace</code></pre>
         });
       });
 
-      // 8. SIMULATE WI-FI DROP IN EXAM OUTBOX
+      // 8. AI DOUBT TUTOR INTERACTIVE PREVIEW
+      const aiExplanations = [
+        '<strong>AI Mentor:</strong> In Java, widening primitive conversion from <code>int</code> to <code>long</code> happens implicitly without a cast, so it compiles cleanly and prints <code>100</code>. Click <em>Ask AI</em> to see a follow-up example!',
+        '<strong>Follow-Up Tip:</strong> Narrowing (<code>long</code> → <code>int</code>) requires an explicit cast <code>(int) val</code>, whereas widening (<code>byte → short → int → long</code>) is always automatic in Java. Want to trace a narrowing snippet in JTrace?'
+      ];
+      let aiTipIdx = 0;
+      const aiExplainBtn = document.getElementById('aiExplainBtn');
+      const aiResponsePanel = document.getElementById('aiResponsePanel');
+      aiExplainBtn.addEventListener('click', () => {
+        aiTipIdx = (aiTipIdx + 1) % aiExplanations.length;
+        aiResponsePanel.innerHTML = aiExplanations[aiTipIdx];
+      });
+
+      // 9. SIMULATE WI-FI DROP IN EXAM OUTBOX
       const simDropBtn = document.getElementById('simDropBtn');
-      const nodeLocal = document.getElementById('nodeLocal');
-      const nodeOutbox = document.getElementById('nodeOutbox');
-      const nodeCloud = document.getElementById('nodeCloud');
+      const outboxStatusText = document.getElementById('outboxStatusText');
       let simulatingDrop = false;
 
       simDropBtn.addEventListener('click', () => {
         if (simulatingDrop) return;
         simulatingDrop = true;
         simDropBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Offline: Queuing...';
-        nodeLocal.textContent = 'Saved Locally ✓';
-        nodeOutbox.textContent = 'Queued (1)';
-        nodeCloud.style.color = 'var(--rose)';
-        nodeCloud.textContent = 'Offline';
+        outboxStatusText.style.color = 'var(--amber)';
+        outboxStatusText.textContent = 'Status: Saved Locally · Queued (1)';
 
         setTimeout(() => {
           simDropBtn.innerHTML = '<i class="fas fa-sync fa-spin"></i> Reconnected: Syncing...';
-          nodeOutbox.textContent = 'Flushing...';
+          outboxStatusText.style.color = 'var(--cyan)';
+          outboxStatusText.textContent = 'Status: Flushing Retry Outbox...';
         }, 1400);
 
         setTimeout(() => {
-          nodeLocal.textContent = 'Local Store';
-          nodeOutbox.textContent = 'Retry Outbox';
-          nodeCloud.style.color = 'var(--green)';
-          nodeCloud.textContent = 'Cloud Synced ✓';
+          outboxStatusText.style.color = 'var(--green)';
+          outboxStatusText.textContent = 'Status: Cloud Synced ✓';
           simDropBtn.innerHTML = '<i class="fas fa-wifi"></i> Simulate Wi-Fi Drop';
           simulatingDrop = false;
         }, 2800);
       });
 
-      // 9. BEFORE / AFTER DRAGGABLE SLIDER (FULL 0% TO 100% SWIPE WITH POINTER CAPTURE)
+      // 10. BEFORE / AFTER DRAGGABLE SLIDER (FULL 0% TO 100% SWIPE WITH POINTER CAPTURE)
       const compareWrapper = document.getElementById('compareWrapper');
       const paneBefore = document.getElementById('paneBefore');
       const compareDivider = document.getElementById('compareDivider');
@@ -2563,7 +2755,7 @@ Space                       Play / Pause auto-trace</code></pre>
         });
       });
 
-      // 10. MAGNETIC DOWNLOAD DOCK
+      // 11. MAGNETIC DOWNLOAD DOCK
       const dock = document.getElementById('magneticDock');
       const dockItems = dock.querySelectorAll('.dock-item');
       dock.addEventListener('mousemove', (e) => {
@@ -2580,7 +2772,7 @@ Space                       Play / Pause auto-trace</code></pre>
         dockItems.forEach(item => item.style.transform = '');
       });
 
-      // 11. KINETIC BYTECODE SCRAMBLE + SCROLL REVEAL + STAT COUNTER
+      // 12. KINETIC BYTECODE SCRAMBLE + SCROLL REVEAL + STAT COUNTER
       const glyphs = '01CAFEBABE{}[]();<>iload_1ireturn';
       function scrambleText(el) {
         const final = el.dataset.text;
@@ -2630,7 +2822,7 @@ Space                       Play / Pause auto-trace</code></pre>
 
       document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
 
-      // 12. DOCS TABS
+      // 13. DOCS TABS
       const tabs = document.querySelectorAll('.docs-tab');
       const panes = document.querySelectorAll('.docs-pane');
       tabs.forEach(tab => {
